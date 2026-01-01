@@ -1,0 +1,59 @@
+// SPDX-FileCopyrightText: 2026 CloudBridge contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import com.android.build.gradle.BaseExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import java.util.Properties
+
+plugins {
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.library) apply false
+    alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.kotlin.jvm) apply false
+    alias(libs.plugins.kotlin.compose) apply false
+    alias(libs.plugins.kotlin.serialization) apply false
+    alias(libs.plugins.ksp) apply false
+}
+
+// Optional: move build outputs off the canonical (exFAT) volume. Set `cloudbridge.buildRoot=/abs/path`
+// in the gitignored local.properties. Without it, outputs go to the default `<module>/build`.
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+val externalBuildRoot: String? = localProps.getProperty("cloudbridge.buildRoot")
+if (externalBuildRoot != null) {
+    layout.buildDirectory.set(file("$externalBuildRoot/root"))
+}
+
+subprojects {
+    if (externalBuildRoot != null) {
+        val rel = path.removePrefix(":").replace(':', '/')
+        layout.buildDirectory.set(file("$externalBuildRoot/$rel"))
+    }
+
+    val configureAndroid: (Plugin<*>) -> Unit = {
+        extensions.configure<BaseExtension>("android") {
+            compileSdkVersion(35)
+            defaultConfig {
+                minSdk = 29
+                targetSdk = 35
+                testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+            }
+            compileOptions {
+                sourceCompatibility = JavaVersion.VERSION_17
+                targetCompatibility = JavaVersion.VERSION_17
+            }
+            testOptions.unitTests.isReturnDefaultValues = true
+        }
+    }
+    plugins.withId("com.android.application", configureAndroid)
+    plugins.withId("com.android.library", configureAndroid)
+
+    tasks.withType<KotlinCompile>().configureEach {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+}

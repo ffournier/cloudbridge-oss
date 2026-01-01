@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 CloudBridge contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <color name="cb_ink">#FF0B1116</color>
+    <color name="cb_mist">#FFF4F1EC</color>
+
+    <style name="Theme.CloudBridge" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cb_mist</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

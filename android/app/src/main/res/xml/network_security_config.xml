@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 CloudBridge contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- No cleartext anywhere. Hub TLS trust is enforced in code by the pinned CA trust manager (core:network);
+     user-installed CAs are not trusted. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

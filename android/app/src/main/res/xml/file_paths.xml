@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 CloudBridge contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<paths>
+    <!-- Only the share cache (one original at a time) is ever exposed, and only to the app the user picks. -->
+    <cache-path name="shared" path="shared/" />
+</paths>

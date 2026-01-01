@@ -1,0 +1,7 @@
+Verbatim licence texts
+
+The files annotated with this identifier are the texts of software licences, reproduced unchanged as published by
+their authors (for example the Free Software Foundation, the Apache Software Foundation, the Mozilla Foundation and
+the LibYuv Project Authors). They are included so that the Android app can show the licences of the third-party
+components it contains. Their authors permit copying and distributing them verbatim; this project does not modify
+them, and they do not license this project's own code.

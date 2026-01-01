@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+version: 2
+# Every update is a pull request that goes through CI and review. Hash-pinned Python requirements: Dependabot updates
+# both the version and the hashes; check that x86_64 and aarch64 wheel hashes are both present before merging.
+updates:
+  - package-ecosystem: pip
+    directory: /hub
+    schedule:
+      interval: weekly
+    labels: ["dependencies", "backend"]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: weekly
+    labels: ["dependencies", "android"]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: swift
+    directory: /bridge
+    schedule:
+      interval: monthly
+    labels: ["dependencies", "macos"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels: ["dependencies", "ci"]
+
+  - package-ecosystem: docker
+    directory: /hub
+    schedule:
+      interval: weekly
+    labels: ["dependencies", "self-hosting"]

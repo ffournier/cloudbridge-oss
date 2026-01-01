@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.venv
+tests
+loadtest
+data
+*.db
+*.db-*
+*.pem
+*.key
+.env
+.env.*
+.git
+Dockerfile
+compose.yaml

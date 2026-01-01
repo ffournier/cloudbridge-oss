@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: Feature request
+description: Suggest an improvement to an existing area.
+labels: ["enhancement", "status: needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For brand-new modules (Drive, Notes, Mail, ...) use the *Module proposal* template instead. Early ideas fit
+        better in Discussions → Ideas.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Photos (browse, viewer, search)
+        - Camera backup
+        - Editing
+        - Hidden album
+        - Calendar / Contacts / Reminders
+        - Networking
+        - Self-hosting / hub operations
+        - Mac connector
+        - Accessibility
+        - Translations
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Project scope
+      options:
+        - label: It needs no Apple credentials, no private Apple APIs and no third-party cloud service.
+          required: true
+        - label: It does not weaken a security or privacy guarantee in docs/threat-model.md (or I explain why below).
+          required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy and security impact
+      description: New data stored, new routes, logging, purge behaviour.

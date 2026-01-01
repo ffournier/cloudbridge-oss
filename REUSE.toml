@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+version = 1
+
+# Files that cannot carry a comment header. Source files carry their own SPDX lines.
+[[annotations]]
+path = ["**.md", "**.json", "NOTICE", ".github/CODEOWNERS", ".all-contributorsrc"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 CloudBridge contributors"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+# Gradle wrapper, unmodified third-party files.
+[[annotations]]
+path = ["android/gradlew", "android/gradlew.bat", "android/gradle/wrapper/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2015-2021 the original authors (Gradle)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Third-party licence texts bundled with the Android app (shown by Settings > Open-source licences), unmodified.
+[[annotations]]
+path = ["android/app/src/main/assets/licenses/*.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "the respective licence authors"
+SPDX-License-Identifier = "LicenseRef-Verbatim-Licence-Texts"

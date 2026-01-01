@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Build output
+.build/
+build/
+*.app/
+DerivedData/
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+
+# Secrets and signing — never commit
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+keystore.properties
+signing/
+
+# Data and private media — never commit
+*.sqlite
+*.sqlite3
+*.db
+reports/
+phase0-report.json
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+hub/data/
+ca-offline/
+# Self-hosting artifacts: packaged connector builds and encrypted hub backups
+dist/
+*.cbbk
+
+# OS / editor
+.DS_Store
+._*
+.idea/
+*.iml
+.swiftpm/

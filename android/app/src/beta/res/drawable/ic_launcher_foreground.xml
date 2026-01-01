@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 CloudBridge contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- CloudBridge Beta: the stable arch (an arch spanning two piers above a waterline) with a "β" badge above it.
+     Original artwork drawn here; no third-party assets. The badge stays inside the adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:strokeColor="#FFC8794A"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M32,66 C38,44 70,44 76,66" />
+    <path
+        android:strokeColor="#FFC8794A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M30,66 L78,66" />
+    <path
+        android:strokeColor="#FFA6D3CC"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M38,74 L70,74 M44,80 L64,80" />
+    <!-- Badge: a sea-glass disc with a dark beta glyph. -->
+    <path
+        android:fillColor="#FFA6D3CC"
+        android:pathData="M54,24 A9,9 0 1,1 53.99,24 Z" />
+    <path
+        android:strokeColor="#FF0C2A2E"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M51,40.8 L51,29 C51,26.2 57,26.2 57,29.6 C57,32 54.5,32.8 52,32.8 C55.5,32.8 58.2,34 58.2,36.9 C58.2,40 54.5,40.9 51.2,39.6" />
+</vector>

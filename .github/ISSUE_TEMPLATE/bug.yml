@@ -1,0 +1,75 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: Bug report
+description: Something does not work as documented.
+labels: ["bug", "status: needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. **Do not include real photos, file names, locations, calendar entries, contacts,
+        tokens or pairing links with codes.** Security problems go to the Security tab (private), not here.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      multiple: true
+      options:
+        - Hub (server, CLI, Docker)
+        - Android app
+        - Mac connector
+        - Deployment files (deploy/)
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version(s)
+      description: Hub `status` output (hub_version, schema), app version from Settings, connector version.
+      placeholder: "hub 0.4.0 / schema v5, app 0.4.1, connector 0.3.0"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Hub architecture (arm64/amd64), host OS, Docker version; phone model and Android version; macOS version.
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Include error codes (for example `423 visibility_expired`) and the relevant `doctor` output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce (with synthetic data)
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Hub audit lines and connector output are designed to contain no personal data, but check before pasting.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: This report contains no real photos, personal data, tokens, pairing codes or private addresses I want to keep private.
+          required: true

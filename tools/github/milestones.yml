@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Milestones, applied by tools/github/bootstrap.sh. No due dates by design.
+- title: "0.4.x Public Beta hardening"
+  description: "Fixes and verification for the Public Beta: amd64, CI hardening, device testing, docs from first installs. No new features."
+- title: "0.5"
+  description: "Contributor experience and reach: translations, accessibility, synthetic demo tooling, reproducible builds, F-Droid preparation, scheduled backups."
+- title: "0.6"
+  description: "Module expansion: Drive design and first read-only version, Notes/Mail research, local AI as an opt-in profile, module SDK clean-ups."
+- title: "1.0"
+  description: "Stability: stable /api/v1 with deprecation policy, signed releases from CI, external security review, final name."

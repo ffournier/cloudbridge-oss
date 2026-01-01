@@ -1,0 +1,4 @@
+# Synthetic test fixture in the GeoNames countryInfo.txt layout (fictional countries only).
+#ISO	ISO3	ISO-Numeric	fips	Country	Capital
+ZZ	ZZZ	999	ZZ	Synthland	Alphaville
+ZY	ZZY	998	ZY	Islandia Synthetica	Deltaport

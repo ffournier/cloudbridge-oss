@@ -1,0 +1,131 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# CloudBridge Hub: generic self-hosted deployment (docs/install/hub-docker.md).
+#
+#   cp cloudbridge.env.example .env   # then edit .env: CB_LAN_IP, CB_DATA_PATH, CB_CA_OFFLINE_PATH at least
+#   ./check-host.sh --preflight       # refuses a public/wildcard CB_LAN_IP before anything starts
+#   docker compose --profile init run --rm cloudbridge-init-tls    # once: CA (key stays in CB_CA_OFFLINE_PATH)
+#   docker compose up -d --build
+#   docker compose exec cloudbridge-hub cloudbridge-hub doctor
+#
+# LAN/overlay only: the hub is published on ${CB_LAN_IP} alone, never on 0.0.0.0 or ::, and nothing else is exposed.
+# Docker publishes ports past host firewalls such as ufw, so the publish address is the real control: keep it a
+# private address and run deploy/check-host.sh after every change.
+# A second hub on the same host (for example a test or beta hub) MUST use its own project name, container name, port
+# and data path: with the same project and service name, compose would treat the first hub's container as its own.
+name: "${CB_COMPOSE_PROJECT:-cloudbridge}"
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  user: "${CB_UID:-1000}:${CB_GID:-1000}"
+
+services:
+  cloudbridge-hub:
+    <<: *hardening
+    build:
+      context: ../hub
+      args:
+        UID: "${CB_UID:-1000}"
+        GID: "${CB_GID:-1000}"
+    image: "${CB_IMAGE:-cloudbridge-hub:local}"
+    container_name: "${CB_CONTAINER_NAME:-cloudbridge-hub}"
+    restart: unless-stopped
+    ports:
+      # The ONLY published address. Compose stops here if CB_LAN_IP is unset, so a missing value can never fall
+      # back to all interfaces.
+      - "${CB_LAN_IP:?set CB_LAN_IP in .env (the hub's private LAN or overlay address)}:${CB_PORT:-8640}:${CB_PORT:-8640}"
+    volumes:
+      # Long syntax with create_host_path: false: a missing directory is an error, never silently created by the
+      # daemon as root with the wrong owner and mode.
+      - type: bind
+        source: "${CB_DATA_PATH:?set CB_DATA_PATH in .env (host directory for hub data, mode 0700)}"
+        target: /data
+        bind:
+          create_host_path: false
+    environment:
+      CB_PUBLIC_HOST: "${CB_PUBLIC_HOST:-${CB_LAN_IP}}"
+      CB_PORT: "${CB_PORT:-8640}"
+      CB_PUBLISH_ADDR: "${CB_LAN_IP}"
+      CB_TLS_IP_SANS: "${CB_TLS_IP_SANS:-${CB_LAN_IP}}"
+      CB_TLS_DNS_SANS: "${CB_TLS_DNS_SANS:-}"
+      CB_BACKUP_RECIPIENT: "${CB_BACKUP_RECIPIENT:-}"
+      CB_MAX_UPLOAD_BYTES: "${CB_MAX_UPLOAD_BYTES:-21474836480}"
+      CB_BACKUP_QUEUE_LIMIT_BYTES: "${CB_BACKUP_QUEUE_LIMIT_BYTES:-214748364800}"
+      CB_PREVIEW_CACHE_LIMIT_BYTES: "${CB_PREVIEW_CACHE_LIMIT_BYTES:-10737418240}"
+      CB_ORIGINAL_CACHE_LIMIT_BYTES: "${CB_ORIGINAL_CACHE_LIMIT_BYTES:-53687091200}"
+      CB_MIN_FREE_DISK_BYTES: "${CB_MIN_FREE_DISK_BYTES:-107374182400}"
+      CB_VISIBILITY_POLICY: "strict"
+      # The Hidden album (docs/api-reference.md section 5a) is OFF by default. Turning it on is a separate, explicit
+      # step in .env: CB_PRIVATE_GALLERY_ENABLED=true AND CB_PRIVATE_SCOPE=synthetic|all, plus the Mac-local scope
+      # switch on the connector. The stricter of the hub scope and the Mac scope applies. Unset, empty or unknown
+      # values fail closed (disabled, scope off).
+      CB_PRIVATE_GALLERY_ENABLED: "${CB_PRIVATE_GALLERY_ENABLED:-false}"
+      CB_PRIVATE_SCOPE: "${CB_PRIVATE_SCOPE:-off}"
+      # Read-only Apple modules (docs/api-reference.md section 11): comma-separated calendar,contacts,reminders. Empty = all off.
+      CB_MODULES_ENABLED: "${CB_MODULES_ENABLED:-}"
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    mem_limit: "${CB_MEM_LIMIT:-2g}"
+    # memswap == mem: the container never swaps (relay bytes must never reach disk).
+    memswap_limit: "${CB_MEM_LIMIT:-2g}"
+    cpus: "${CB_CPUS:-2.0}"
+    pids_limit: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  # One-shot TLS setup and rotation. The ONLY place the offline CA key directory is mounted; no network.
+  #   first run:         docker compose --profile init run --rm cloudbridge-init-tls
+  #   new server cert:   docker compose --profile init run --rm cloudbridge-init-tls \
+  #                        init-tls --rotate-server --ca-key /ca-offline/ca.key
+  cloudbridge-init-tls:
+    <<: *hardening
+    profiles: [init]
+    image: "${CB_IMAGE:-cloudbridge-hub:local}"
+    network_mode: none
+    volumes:
+      - type: bind
+        source: "${CB_DATA_PATH:?set CB_DATA_PATH in .env}"
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CB_CA_OFFLINE_PATH:?set CB_CA_OFFLINE_PATH in .env (offline CA key directory, outside CB_DATA_PATH)}"
+        target: /ca-offline
+        bind:
+          create_host_path: false
+    environment:
+      CB_PUBLIC_HOST: "${CB_PUBLIC_HOST:-${CB_LAN_IP:?set CB_LAN_IP in .env}}"
+      CB_TLS_IP_SANS: "${CB_TLS_IP_SANS:-${CB_LAN_IP}}"
+      CB_TLS_DNS_SANS: "${CB_TLS_DNS_SANS:-}"
+    command: ["init-tls", "--ca-key-dir", "/ca-offline"]
+
+  # One-shot encrypted backup into CB_BACKUP_TARGET_PATH (encrypted to CB_BACKUP_RECIPIENT; the secret key is never
+  # mounted here). Safe while the hub runs (SQLite online backup). No network.
+  #   docker compose --profile backup run --rm cloudbridge-backup
+  cloudbridge-backup:
+    <<: *hardening
+    profiles: [backup]
+    image: "${CB_IMAGE:-cloudbridge-hub:local}"
+    network_mode: none
+    # (Compose interpolates every service, even inactive profiles, so these two are not marked required here; the
+    # bind mount refuses a missing directory and backup-create refuses an empty recipient.)
+    volumes:
+      - type: bind
+        source: "${CB_DATA_PATH:?set CB_DATA_PATH in .env}"
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CB_BACKUP_TARGET_PATH:-/nonexistent/set-CB_BACKUP_TARGET_PATH-in-.env}"
+        target: /backup-target
+        bind:
+          create_host_path: false
+    environment:
+      CB_BACKUP_RECIPIENT: "${CB_BACKUP_RECIPIENT:-}"
+    command: ["backup-create", "--out-dir", "/backup-target"]

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 CloudBridge contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="#FF16222B" android:pathData="M24,0a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <path android:fillColor="#FFF0B48A" android:pathData="M14,15h20a2,2 0,0 1,2 2v14a2,2 0,0 1,-2 2h-20a2,2 0,0 1,-2 -2v-14a2,2 0,0 1,2 -2zM16,29h16l-5,-7 -4,5 -3,-3z" />
+</vector>

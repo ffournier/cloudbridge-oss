@@ -1,0 +1,8 @@
+9000001	Alphaville	Alphaville	Alfastadt,Alpha Ville,ALPHAVILLE	45.50000	9.20000	P	PPLA	ZZ		01				2000000	120	120	Etc/UTC	2026-01-01
+9000002	Betatown	Betatown	Betaborg	45.10000	9.90000	P	PPL	ZZ		01				50000	80	80	Etc/UTC	2026-01-01
+9000003	Gammaburg	Gammaburg		46.00000	9.60000	P	PPL	ZZ		02				5000	300	300	Etc/UTC	2026-01-01
+9000004	Deltaport	Deltaport	New Delta	-10.00000	179.95000	P	PPL	ZY		01				20000	5	5	Etc/UTC	2026-01-01
+9000005	Epsilon Peak	Epsilon Peak		45.40000	9.30000	T	MT	ZZ		01				0	2000	2000	Etc/UTC	2026-01-01
+9000006	Alphaville	Alphaville		12.00000	-70.00000	P	PPL	ZY		02				3000	10	10	Etc/UTC	2026-01-01
+bad line without enough columns
+9000007	Broken	Broken		not-a-number	9.0	P	PPL	ZZ		01				10	0	0	Etc/UTC	2026-01-01

@@ -1,0 +1,167 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# CloudBridge contributor dev stack: a hub serving a fully SYNTHETIC library from the mock connector.
+# No Mac, no Apple device, no real photos or personal data, no private infrastructure. DEV ONLY: never deploy this.
+#
+#   make dev-up              (= docker compose -f deploy/dev/compose.yaml -p cloudbridge-dev up -d --build)
+#   make dev-pair-android    pairing QR/URI for the Android app (then: adb reverse tcp:18650 tcp:18650)
+#   make dev-reset           remove the stack AND its volumes (fresh CA, data and pairing)
+#
+# Services, in start order:
+#   volumes-init    root one-shot with CAP_CHOWN only: gives the empty named volumes to the hub user (uid 1000)
+#   init-tls        one-shot: a dev CA (key in the `ca-offline` volume, never in the data volume) + server cert
+#   hub             the real hub image, published on 127.0.0.1 ONLY
+#   pair-connector  one-shot: `cloudbridge-hub pair --role connector` against the dev data volume (the same admin CLI
+#                   an operator runs); writes the one-time pairing URI to the `devshare` volume
+#   mock-connector  tools/devenv/mock_connector.py, in the hub's network namespace, so it reaches the hub on
+#                   https://127.0.0.1 (a SAN of every hub certificate) and pins the dev CA from the pairing URI
+#
+# Auto-pairing needs no hub change and no dev switch in the hub: it is the existing admin CLI writing a code into this
+# stack's own data volume. The production compose file (deploy/compose.yaml) mounts neither tools/devenv
+# nor these volumes (hub/tests/test_devenv_mock_connector.py checks it).
+#
+# Networking: no project network is created (some Docker hosts have no free address pool). The hub uses the default
+# bridge; the one-shots run without a network; the mock shares the hub's namespace.
+name: cloudbridge-dev
+
+x-image: &image
+  build:
+    context: ../../hub
+    args:
+      UID: "1000"
+      GID: "1000"
+  image: "${CB_DEV_IMAGE:-cloudbridge-hub-devenv:local}"
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  user: "1000:1000"
+
+x-host: &host-env
+  CB_PUBLIC_HOST: "${CB_DEV_PUBLIC_HOST:-127.0.0.1}"
+  CB_PORT: "${CB_DEV_PORT:-18650}"
+
+services:
+  volumes-init:
+    <<: *image
+    user: "0:0"
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN]
+    security_opt: ["no-new-privileges:true"]
+    network_mode: none
+    entrypoint: ["/bin/sh", "-c"]
+    # Only volumes still owned by root (first start): later runs change nothing (root has no CAP_FOWNER here).
+    command: ["for d in /ca-offline /devshare /mockstate; do if [ \"$$(stat -c %u $$d)\" = 0 ]; then chmod 0700 $$d && chown 1000:1000 $$d || exit 1; fi; done"]
+    volumes:
+      - ca-offline:/ca-offline
+      - devshare:/devshare
+      - mockstate:/mockstate
+
+  init-tls:
+    <<: [*image, *hardening]
+    network_mode: none
+    depends_on:
+      volumes-init: {condition: service_completed_successfully}
+    environment:
+      <<: *host-env
+      CB_TLS_IP_SANS: "${CB_DEV_TLS_IP_SANS:-}"
+      CB_TLS_DNS_SANS: "${CB_DEV_TLS_DNS_SANS:-}"
+    # Idempotent: an existing CA and certificate are left unchanged ("nothing changed").
+    command: ["init-tls", "--ca-key-dir", "/ca-offline"]
+    volumes:
+      - hubdata:/data
+      - ca-offline:/ca-offline
+
+  hub:
+    <<: [*image, *hardening]
+    network_mode: bridge
+    restart: unless-stopped
+    depends_on:
+      init-tls: {condition: service_completed_successfully}
+    ports:
+      # Loopback only. Phones reach it through `adb reverse` (deploy/dev/README.md); never publish a dev hub wider.
+      - "127.0.0.1:${CB_DEV_PORT:-18650}:${CB_DEV_PORT:-18650}"
+    volumes:
+      - hubdata:/data
+    environment:
+      <<: *host-env
+      CB_PUBLISH_ADDR: "127.0.0.1"
+      # Small dev limits (a laptop disk, not a 100 GiB reserve).
+      CB_MIN_FREE_DISK_BYTES: "1073741824"
+      CB_MAX_UPLOAD_BYTES: "2147483648"
+      CB_BACKUP_QUEUE_LIMIT_BYTES: "4294967296"
+      CB_PREVIEW_CACHE_LIMIT_BYTES: "1073741824"
+      CB_ORIGINAL_CACHE_LIMIT_BYTES: "2147483648"
+      CB_VISIBILITY_POLICY: "strict"
+      # Hidden album (docs/api-reference.md section 5a) with scope "synthetic": the hub relays only items the connector flags as
+      # synthetic, and the mock serves only its generated hidden items.
+      CB_PRIVATE_GALLERY_ENABLED: "true"
+      CB_PRIVATE_SCOPE: "synthetic"
+      CB_MODULES_ENABLED: "calendar,contacts,reminders"
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,ssl,urllib.request;c=ssl.create_default_context(cafile='/data/tls/ca.pem');urllib.request.urlopen('https://127.0.0.1:%s/healthz'%os.environ['CB_PORT'],context=c,timeout=4).read()"]
+      interval: 5s
+      timeout: 5s
+      start_period: 10s
+      retries: 12
+    mem_limit: 1g
+    memswap_limit: 1g   # == mem_limit: private relay bytes never reach swap (as in production)
+    cpus: 2.0
+    pids_limit: 256
+
+  pair-connector:
+    <<: [*image, *hardening]
+    network_mode: none
+    depends_on:
+      hub: {condition: service_healthy}
+    environment:
+      <<: *host-env
+    entrypoint: ["/bin/sh", "-c"]
+    # A fresh one-time code on every `up` (valid 120 s, single use). The mock ignores it while its saved pairing works.
+    command: ["cloudbridge-hub pair --role connector --name mock-connector --no-qr > /devshare/connector-pairing.txt.tmp && mv /devshare/connector-pairing.txt.tmp /devshare/connector-pairing.txt && echo 'connector pairing code written to the devshare volume'"]
+    volumes:
+      - hubdata:/data
+      - devshare:/devshare
+
+  mock-connector:
+    <<: [*image, *hardening]
+    network_mode: "service:hub"
+    restart: on-failure
+    depends_on:
+      hub: {condition: service_healthy}
+      pair-connector: {condition: service_completed_successfully}
+    environment:
+      CB_MOCK_HUB: "https://127.0.0.1:${CB_DEV_PORT:-18650}"
+      CB_MOCK_PAIRING_FILE: /devshare/connector-pairing.txt
+      CB_MOCK_STATE: /state
+      CB_MOCK_PHOTOS: "${CB_DEV_PHOTOS:-500}"
+      CB_MOCK_HIDDEN: "${CB_DEV_HIDDEN:-6}"
+      CB_MOCK_SEED: "${CB_DEV_SEED:-1}"
+    entrypoint: ["python", "/devenv/mock_connector.py"]
+    command: ["run"]
+    healthcheck:  # replaces the hub image's check (this container has no /data): healthy once paired
+      test: ["CMD", "python", "-c", "import os,sys;sys.exit(0 if os.path.exists('/state/connector.json') else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    volumes:
+      - ../../tools/devenv:/devenv:ro
+      - devshare:/devshare:ro
+      - mockstate:/state
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+
+volumes:
+  hubdata:
+  ca-offline:
+  devshare:
+  mockstate:

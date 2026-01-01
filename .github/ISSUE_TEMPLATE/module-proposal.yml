@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: Module proposal
+description: Propose a new module (hub namespace + Mac provider + Android feature module). See docs/modules.md.
+title: "[Module proposal] "
+labels: ["module-proposal", "enhancement", "status: needs design"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read docs/modules.md first. A module must use **documented, public Apple frameworks only**, must not require
+        Apple credentials, and is **read-only** in the current release (write actions cannot be registered).
+  - type: input
+    id: module-id
+    attributes:
+      label: Module id
+      description: "[a-z]{2,16}, for example `drive`"
+    validations:
+      required: true
+  - type: textarea
+    id: user-value
+    attributes:
+      label: What users get
+    validations:
+      required: true
+  - type: textarea
+    id: apple-api
+    attributes:
+      label: Apple framework and permissions
+      description: Which documented API, which macOS privacy permission (TCC), which Info.plist usage description.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data model
+      description: What is synced to the hub (tables named `<id>_*`), what is excluded for privacy, retention, size limits.
+    validations:
+      required: true
+  - type: textarea
+    id: routes
+    attributes:
+      label: Routes and tasks
+      description: Device routes under /api/v1/m/<id>, connector routes, task actions. Is the module visual (derived from photos)?
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy, purge and threat model
+      description: Asset ids stored? Tombstone triggers and purge hooks? What never leaves the Mac? On/off switches on hub and Mac.
+    validations:
+      required: true
+  - type: textarea
+    id: android
+    attributes:
+      label: Android UX
+      description: Screens, offline behaviour, what is kept in memory vs persisted, foldable layouts, accessibility.
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing with synthetic data
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: Documented Apple frameworks only; no private APIs; no Apple credentials.
+          required: true
+        - label: Read-only toward Apple data.
+          required: true
+        - label: No third-party network services.
+          required: true

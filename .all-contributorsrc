@@ -1,0 +1,14 @@
+{
+  "projectName": "cloudbridge-oss",
+  "projectOwner": "ft-dev-org",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": ["CONTRIBUTORS.md"],
+  "imageSize": 64,
+  "commit": false,
+  "commitConvention": "none",
+  "contributorsPerLine": 7,
+  "linkToUsage": false,
+  "skipCi": true,
+  "contributors": []
+}

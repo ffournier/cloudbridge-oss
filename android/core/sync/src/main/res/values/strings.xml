@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 CloudBridge contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="backup_channel_name">Camera backup</string>
+    <string name="backup_channel_description">Shown while photos and videos are being sent to your hub.</string>
+    <string name="backup_ongoing_title">Backing up to your hub</string>
+    <string name="backup_ongoing_text">Sending photos and videos securely</string>
+    <plurals name="backup_ongoing_remaining">
+        <item quantity="one">%d item left to send</item>
+        <item quantity="other">%d items left to send</item>
+    </plurals>
+</resources>

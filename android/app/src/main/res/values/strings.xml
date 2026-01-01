@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 CloudBridge contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+    <string name="app_name">CloudBridge</string>
+    <string name="shortcut_photos_short">Photos</string>
+    <string name="shortcut_photos_long">Open Photos</string>
+    <string name="shortcut_backup_short">Backup</string>
+    <string name="shortcut_backup_long">Camera backup status</string>
+    <string name="shortcut_settings_short">Settings</string>
+    <string name="shortcut_settings_long">CloudBridge settings</string>
+</resources>

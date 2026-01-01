@@ -1,0 +1,184 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: Nightly
+
+# Nightly channel (docs/release-channels.md): unsigned Android APKs as workflow artifacts and, only when the repository
+# variable PUBLISH_NIGHTLY_IMAGE is `true`, a multi-arch hub image pushed to this repository's GHCR package (tags
+# `nightly` and `nightly-YYYYMMDD`). The image stays off until its licence obligations are met
+# (THIRD_PARTY_NOTICES.md, items R2 and R4). Skipped when there were no
+# commits in the last 24 hours. Nightlies are unsigned and unsupported. Every action is pinned to a full commit SHA;
+# `packages: write` is granted only to the jobs that push the image.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    name: Commits in the last 24 h?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      build: ${{ steps.check.outputs.build }}
+      date: ${{ steps.check.outputs.date }}
+      sha: ${{ steps.check.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          n="$(git rev-list --count --since='24 hours ago' HEAD)"
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$n" -gt 0 ]; then build=true; else build=false; fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "date=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse --short=12 HEAD)" >> "$GITHUB_OUTPUT"
+          echo "commits in 24 h: $n -> build=$build"
+
+  hub-image:
+    name: Hub image (${{ matrix.platform }})
+    needs: changes
+    # Publishing (GHCR write) only from the reviewed default branch: a manual dispatch from any other ref never
+    # pushes the nightly tags. Off unless the maintainers set the repository variable PUBLISH_NIGHTLY_IMAGE=true,
+    # which they do only once the image's licence obligations are met (THIRD_PARTY_NOTICES.md, items R2 and R4).
+    if: vars.PUBLISH_NIGHTLY_IMAGE == 'true' && needs.changes.outputs.build == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Native builds on each architecture (no emulation).
+          - platform: linux/arm64
+            runner: ubuntu-24.04-arm
+            slug: arm64
+          - platform: linux/amd64
+            runner: ubuntu-latest
+            slug: amd64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Image name (lowercase)
+        id: name
+        env:
+          REPO: ${{ github.repository }}
+        run: echo "image=ghcr.io/${REPO,,}/hub" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push by digest
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: hub
+          platforms: ${{ matrix.platform }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.licenses=AGPL-3.0-only
+            org.opencontainers.image.description=CloudBridge hub nightly (unsigned, unsupported)
+          outputs: type=image,name=${{ steps.name.outputs.image }},push-by-digest=true,name-canonical=true,push=true
+          provenance: false
+      - name: Smoke test the pushed image
+        env:
+          IMAGE: ${{ steps.name.outputs.image }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: docker run --rm --network none --entrypoint python "$IMAGE@$DIGEST" -c "import cloudbridge_hub as c; print(c.__version__)"
+      - name: Record digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          mkdir -p digests
+          touch "digests/${DIGEST#sha256:}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: digest-${{ matrix.slug }}
+          path: digests/*
+          retention-days: 1
+          if-no-files-found: error
+
+  hub-manifest:
+    name: Hub image manifest (nightly tags)
+    needs: [changes, hub-image]
+    # success() kept explicit: tags are published only if every per-platform image job succeeded.
+    if: success() && vars.PUBLISH_NIGHTLY_IMAGE == 'true' && needs.changes.outputs.build == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: digest-*
+          path: digests
+          merge-multiple: true
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Create multi-arch manifest
+        env:
+          REPO: ${{ github.repository }}
+          DATE: ${{ needs.changes.outputs.date }}
+        working-directory: digests
+        run: |
+          image="ghcr.io/${REPO,,}/hub"
+          refs=""
+          for d in *; do refs="$refs $image@sha256:$d"; done
+          # shellcheck disable=SC2086
+          docker buildx imagetools create -t "$image:nightly" -t "$image:nightly-$DATE" $refs
+          docker buildx imagetools inspect "$image:nightly-$DATE"
+
+  android:
+    name: Android APKs (unsigned)
+    needs: changes
+    if: needs.changes.outputs.build == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Build debug and unsigned release APKs
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug assembleRelease
+      - name: Checksums
+        working-directory: android
+        run: find app -path '*/outputs/apk/*' -name '*.apk' -exec sha256sum {} + | tee apk-SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cloudbridge-android-nightly-${{ needs.changes.outputs.date }}-${{ needs.changes.outputs.sha }}
+          path: |
+            android/app/build/outputs/apk/**/*.apk
+            android/apk-SHA256SUMS
+          retention-days: 14
+          if-no-files-found: error

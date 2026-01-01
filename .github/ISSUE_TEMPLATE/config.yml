@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability (private)
+    url: https://github.com/ft-dev-org/cloudbridge-oss/security/advisories/new
+    about: Never report vulnerabilities in public issues. Use GitHub private vulnerability reporting.
+  - name: Questions and help
+    url: https://github.com/ft-dev-org/cloudbridge-oss/discussions/categories/q-a
+    about: Installation and usage questions belong in Discussions (Q&A).
+  - name: Ideas
+    url: https://github.com/ft-dev-org/cloudbridge-oss/discussions/categories/ideas
+    about: Early ideas that are not yet concrete work items.

@@ -1,0 +1,106 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Repository labels, applied by tools/github/bootstrap.sh. Colours are hex without '#'.
+
+# --- Type -------------------------------------------------------------------------------------------------------------
+- name: bug
+  color: d73a4a
+  description: Something does not work as documented
+- name: enhancement
+  color: a2eeef
+  description: Feature request or improvement
+- name: documentation
+  color: 0075ca
+  description: Documentation and guides
+- name: translation
+  color: c5def5
+  description: App or documentation translations
+- name: module-proposal
+  color: 5319e7
+  description: Design proposal for a new module
+- name: dependencies
+  color: 0366d6
+  description: Dependency updates
+- name: ci
+  color: ededed
+  description: Continuous integration and repository tooling
+
+# --- Area -------------------------------------------------------------------------------------------------------------
+- name: android
+  color: 3ddc84
+  description: Android app (android/)
+- name: macos
+  color: 999999
+  description: Mac connector (bridge/)
+- name: backend
+  color: 1d76db
+  description: Hub server and CLI (hub/)
+- name: ai
+  color: f9d0c4
+  description: Local AI (experimental sidecar, not in this repository yet; hub ai module)
+- name: security
+  color: b60205
+  description: Security-sensitive; needs a security review
+- name: privacy
+  color: 7057ff
+  description: Privacy guarantees, purging, data minimisation
+- name: self-hosting
+  color: 0e8a16
+  description: Deployment, Docker, operations
+- name: accessibility
+  color: fbca04
+  description: Accessibility (TalkBack, contrast, touch targets, motion)
+- name: foldable
+  color: 006b75
+  description: Foldables, tablets and large screens
+- name: networking
+  color: bfd4f2
+  description: LAN/VPN path selection and connectivity
+
+# --- Community --------------------------------------------------------------------------------------------------------
+- name: good first issue
+  color: 7057ff
+  description: Good for newcomers
+- name: help wanted
+  color: 008672
+  description: Extra attention or outside expertise is wanted
+
+# --- Difficulty -------------------------------------------------------------------------------------------------------
+- name: "difficulty: beginner"
+  color: c2e0c6
+  description: Small, well-defined; little prior knowledge of the codebase needed
+- name: "difficulty: intermediate"
+  color: fef2c0
+  description: Needs familiarity with one component
+- name: "difficulty: advanced"
+  color: f9c0c0
+  description: Cross-component, security-sensitive or design-heavy
+
+# --- Priority ---------------------------------------------------------------------------------------------------------
+- name: "priority: high"
+  color: b60205
+  description: Important for the current milestone
+- name: "priority: medium"
+  color: d93f0b
+  description: Should be done in the milestone if possible
+- name: "priority: low"
+  color: fbca04
+  description: Nice to have
+
+# --- Status -----------------------------------------------------------------------------------------------------------
+- name: "status: needs triage"
+  color: ededed
+  description: New, not yet reviewed by a triager
+- name: "status: needs design"
+  color: d4c5f9
+  description: Needs an agreed design before implementation
+- name: "status: needs info"
+  color: fef2c0
+  description: Waiting for more information from the reporter
+- name: "status: blocked"
+  color: 000000
+  description: Blocked by another issue or decision
+- name: "status: in progress"
+  color: 0e8a16
+  description: Someone is working on it

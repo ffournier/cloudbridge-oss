@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ft-dev-org/cloudbridge-oss/blob/main/docs/schemas/recipe-v1.schema.json",
+  "title": "CloudBridge edit recipe v1",
+  "description": "Non-destructive edit description (docs/EDITING.md). Contains no pixels, asset ids, filenames, EXIF or location. Readers ignore unknown keys; a version they do not know is refused.",
+  "type": "object",
+  "required": ["format", "version"],
+  "properties": {
+    "format": { "const": "app.cloudbridge.edit" },
+    "version": { "const": 1 },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "rotate90": { "enum": [0, 90, 180, 270], "default": 0, "description": "Clockwise quarter turns, applied first." },
+        "flipH": { "type": "boolean", "default": false, "description": "Mirror left-right, on the rotated frame." },
+        "flipV": { "type": "boolean", "default": false, "description": "Mirror top-bottom, on the rotated frame." },
+        "straighten": { "type": "number", "minimum": -45, "maximum": 45, "default": 0, "description": "Clockwise degrees about the frame centre." },
+        "crop": {
+          "type": "object",
+          "description": "Normalised to the rotated frame; x + w <= 1 and y + h <= 1.",
+          "properties": {
+            "x": { "type": "number", "minimum": 0, "maximum": 1, "default": 0 },
+            "y": { "type": "number", "minimum": 0, "maximum": 1, "default": 0 },
+            "w": { "type": "number", "minimum": 0.01, "maximum": 1, "default": 1 },
+            "h": { "type": "number", "minimum": 0.01, "maximum": 1, "default": 1 }
+          }
+        },
+        "aspect": {
+          "enum": ["free", "original", "1:1", "4:5", "5:4", "3:4", "4:3", "2:3", "3:2", "9:16", "16:9"],
+          "default": "free",
+          "description": "Editor hint only; does not affect rendering."
+        }
+      }
+    },
+    "adjust": {
+      "type": "object",
+      "properties": {
+        "exposure": { "type": "number", "minimum": -5, "maximum": 5, "default": 0, "description": "EV" },
+        "contrast": { "type": "number", "minimum": -100, "maximum": 100, "default": 0 },
+        "highlights": { "type": "number", "minimum": -100, "maximum": 100, "default": 0 },
+        "shadows": { "type": "number", "minimum": -100, "maximum": 100, "default": 0 },
+        "whites": { "type": "number", "minimum": -100, "maximum": 100, "default": 0 },
+        "blacks": { "type": "number", "minimum": -100, "maximum": 100, "default": 0 },
+        "temperature": { "type": "number", "minimum": -100, "maximum": 100, "default": 0 },
+        "tint": { "type": "number", "minimum": -100, "maximum": 100, "default": 0 },
+        "vibrance": { "type": "number", "minimum": -100, "maximum": 100, "default": 0 },
+        "saturation": { "type": "number", "minimum": -100, "maximum": 100, "default": 0 },
+        "sharpen": { "type": "number", "minimum": 0, "maximum": 100, "default": 0 },
+        "vignette": { "type": "number", "minimum": -100, "maximum": 100, "default": 0 }
+      }
+    },
+    "filter": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {
+          "enum": ["cb.vivid", "cb.golden", "cb.nordic", "cb.fade", "cb.film", "cb.teal-amber", "cb.mono", "cb.noir", "cb.sepia"],
+          "description": "Built-in CloudBridge look (CC0)."
+        },
+        "strength": { "type": "number", "minimum": 0, "maximum": 100, "default": 100 }
+      }
+    },
+    "video": {
+      "type": "object",
+      "description": "Video only. A video recipe may use geometry.rotate90 and this block, nothing else.",
+      "properties": {
+        "trimStartMs": { "type": "integer", "minimum": 0, "default": 0 },
+        "trimEndMs": { "type": ["integer", "null"], "minimum": 0, "default": null, "description": "Exclusive end; absent or null keeps the video to its end. At least 500 ms after trimStartMs." },
+        "mute": { "type": "boolean", "default": false }
+      }
+    }
+  }
+}

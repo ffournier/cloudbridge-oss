@@ -1,0 +1,177 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: CI
+
+# No secrets are used, the token is read-only, and third-party actions are pinned to full commit SHAs (the pins below
+# are the ones already reviewed for this repository; update them together, with Dependabot).
+on:
+  push:
+    branches: [main, develop, "release/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene:
+    name: Repository hygiene (secrets, binaries, image metadata, SPDX)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Scan the tree
+        run: >-
+          python3 tools/ci/scanners.py .
+          --license "AGPL-3.0-only"
+          --gitleaks off
+          --allow-binary "android/core/edit/src/test/resources/golden/combined.png=6841215b2db54dd9427888ccb1cf1839fd116851ea8cc408ae04357406f9dd46"
+          --allow-binary "android/core/edit/src/test/resources/golden/contrast.png=7f8911ea537f160c4276347a2ff20a6528b2c9bb3ccf55cc57789d470f461965"
+          --allow-binary "android/core/edit/src/test/resources/golden/contrast_negative.png=4191b9304b4e3b3f07caef70caa6829b68ec583d75acab39243059715629ce05"
+          --allow-binary "android/core/edit/src/test/resources/golden/cool_green.png=7a1f87827f6648664aa072ec9f387a4dcbf08f8f472c9d4482d96ba54461db6d"
+          --allow-binary "android/core/edit/src/test/resources/golden/crop_square.png=eddd704a7df42ec1adea78227351fa95805e29b5a6dcc9fa66f3f7a9ea0ff81d"
+          --allow-binary "android/core/edit/src/test/resources/golden/desaturate.png=dadade20fb436dc0a27b312b527b19eead9682fd59ef544a10068c60d9c95f64"
+          --allow-binary "android/core/edit/src/test/resources/golden/exposure_minus1.png=ec0cb925491c4c4c868464a96909480945f3f2dbf6eb48b5de8940a9963a3321"
+          --allow-binary "android/core/edit/src/test/resources/golden/exposure_plus1.png=7dbaf131ba65151e828956d000f92b1e6d7b6194f54888124510addb5a5019dd"
+          --allow-binary "android/core/edit/src/test/resources/golden/highlights_shadows.png=45e8bc4cdaa637ffcc1b4c9acf32eb22ecc66e8deb7aa85e86fd526ee05ddc04"
+          --allow-binary "android/core/edit/src/test/resources/golden/identity.png=5a9925494ea5f92f6dfebb7e3c5a7c0c3af91d9954c0e9431504c01fe15d8dc6"
+          --allow-binary "android/core/edit/src/test/resources/golden/lut_fade.png=4705bc028ef4ec11f2f623ca57bb46523f15c3098ed56164c22b7ccf8ef7bf8d"
+          --allow-binary "android/core/edit/src/test/resources/golden/lut_film.png=c02b4457adfce3b289d9b3ad5b3be5bd452d236878b758818d0244ad95df75c9"
+          --allow-binary "android/core/edit/src/test/resources/golden/lut_golden.png=e01d59b6f477f109eaa38361c3677ff0e4cb1f31c1fd6f23cffbf1719e6799f2"
+          --allow-binary "android/core/edit/src/test/resources/golden/lut_mono.png=539c228df09e44b993ea894d24f600d0343d3600ea9adeb02045b87b1af43f69"
+          --allow-binary "android/core/edit/src/test/resources/golden/lut_noir.png=8b3004f61ccb437a9d60b8815bec02336e7d7fd8accdb748dd9f9c571fdae702"
+          --allow-binary "android/core/edit/src/test/resources/golden/lut_nordic.png=7cc1e272500397be54d8f4401d5891120e2e53fd73d0c5cbd2811c5b9f3c08c3"
+          --allow-binary "android/core/edit/src/test/resources/golden/lut_sepia.png=18ee5383421fd30c013a41be21a1979b58821a841d7d1e064c5845f206b8c1fc"
+          --allow-binary "android/core/edit/src/test/resources/golden/lut_teal-amber.png=81daf5a90546c80ad2c94d505b373c188103dac97e6d41e0da4c19f10310bec2"
+          --allow-binary "android/core/edit/src/test/resources/golden/lut_vivid.png=f630e748070d92b84e674a28e7b3de3afaefbbbcbd98946b39ad2c2d4e8c7163"
+          --allow-binary "android/core/edit/src/test/resources/golden/rotate90_flipH.png=eb8b997c9a479bd89aa0729613f9dd597077a21218bf9b55ebb13999f988e45d"
+          --allow-binary "android/core/edit/src/test/resources/golden/sharpen.png=cfbdd47b61163f9fa653265ac221a476b581e1dc1dcae1ba425f8cefa6e8c39c"
+          --allow-binary "android/core/edit/src/test/resources/golden/source_chart.png=5a9925494ea5f92f6dfebb7e3c5a7c0c3af91d9954c0e9431504c01fe15d8dc6"
+          --allow-binary "android/core/edit/src/test/resources/golden/straighten_crop.png=b1e1fe3de1f9466c469eee0e7697dd55398c52004362cff22d3bb140feb712ca"
+          --allow-binary "android/core/edit/src/test/resources/golden/vibrance.png=9c6bbc075c9ef79552b4532382cb68e41054bbc1b899bea035e35aabc2b7a606"
+          --allow-binary "android/core/edit/src/test/resources/golden/vignette.png=113181dd326015444c1a965e3e8b8f8792e2460888a187362abd44a8a8d49bdd"
+          --allow-binary "android/core/edit/src/test/resources/golden/warm_magenta.png=b36992eaa933dc900d238ad21bd087328ebb6784713ff27d893fecf91cea1dd4"
+          --allow-binary "android/core/edit/src/test/resources/golden/whites_blacks.png=6c2ce376760af221a0b12158d96a26332d8c61fbb6a9a9324c6f1cfb685d16da"
+          --allow-binary "android/gradle/wrapper/gradle-wrapper.jar=2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046"
+
+  dco:
+    name: DCO sign-off
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Every commit has a matching Signed-off-by line
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          fail=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            author="$(git log -1 --format='%an <%ae>' "$c")"
+            if ! git log -1 --format='%B' "$c" | grep -qiF "Signed-off-by: $author"; then
+              echo "::error::commit $c has no 'Signed-off-by: $author' line (use git commit -s)"
+              fail=1
+            fi
+          done
+          exit $fail
+
+  hub:
+    name: Hub (Python, ${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    # amd64: under QEMU emulation 647 of 653 hub tests pass (the other 6 are latency benchmarks and
+    # connector-heartbeat-window tests that the ~15x slower emulation exceeds);
+    # amd64 has not yet been verified on native hardware. This native job reports, but does not block, until it has
+    # been green on main; then remove continue-on-error (tracked in an issue).
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: linux/arm64
+            runner: ubuntu-24.04-arm
+            experimental: false
+          - arch: linux/amd64
+            runner: ubuntu-latest
+            experimental: true
+    container:
+      # Multi-arch OCI index digest (amd64 and arm64), the same base as hub/Dockerfile.
+      image: python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned dependencies
+        working-directory: hub
+        run: |
+          pip install --require-hashes --no-deps --only-binary=:all: -r requirements.txt -r requirements-dev.txt
+          pip check
+      - name: Test
+        working-directory: hub
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m pytest -q -p no:cacheprovider
+
+  hub-image:
+    name: Hub image builds (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: linux/arm64
+            runner: ubuntu-24.04-arm
+            experimental: false
+          - arch: linux/amd64
+            runner: ubuntu-latest
+            experimental: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build natively (never published)
+        run: docker build --pull=false -t cloudbridge-hub:ci hub
+      - name: Smoke test
+        run: docker run --rm --network none --entrypoint python cloudbridge-hub:ci -c "import cloudbridge_hub as c; print(c.__version__)"
+
+  android:
+    name: Android (unit tests, lint, unsigned release build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Test, lint and build (no signing configuration: the release APK is unsigned)
+        working-directory: android
+        run: ./gradlew --no-daemon testDebugUnitTest testReleaseUnitTest :core:edit:test lint assembleDebug assembleRelease
+
+  connector:
+    name: Mac connector (swift build, swift test)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        run: swift build --package-path bridge
+      - name: Test
+        run: swift test --package-path bridge

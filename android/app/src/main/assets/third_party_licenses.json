@@ -1,0 +1,2162 @@
+{
+ "schemaVersion": 1,
+ "app": {
+  "name": "CloudBridge",
+  "licenseKey": "AGPL-3.0-only",
+  "notice": "CloudBridge is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, version 3 of the License only. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.",
+  "sourceUrl": "https://github.com/ft-dev-org/cloudbridge-oss",
+  "sourceUrlIsPlaceholder": false
+ },
+ "licenses": [
+  {
+   "key": "AGPL-3.0-only",
+   "spdxId": "AGPL-3.0-only",
+   "name": "GNU Affero General Public License v3.0 only",
+   "url": "https://www.gnu.org/licenses/agpl-3.0.html",
+   "textAsset": "licenses/AGPL-3.0-only.txt"
+  },
+  {
+   "key": "Apache-2.0",
+   "spdxId": "Apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "textAsset": "licenses/Apache-2.0.txt"
+  },
+  {
+   "key": "BSD-3-Clause-libyuv",
+   "spdxId": "BSD-3-Clause",
+   "name": "BSD 3-Clause License (libyuv)",
+   "url": "https://opensource.org/license/bsd-3-clause",
+   "textAsset": "licenses/BSD-3-Clause-libyuv.txt"
+  },
+  {
+   "key": "CC-BY-4.0",
+   "spdxId": "CC-BY-4.0",
+   "name": "Creative Commons Attribution 4.0 International",
+   "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "textAsset": null
+  },
+  {
+   "key": "MPL-2.0",
+   "spdxId": "MPL-2.0",
+   "name": "Mozilla Public License 2.0",
+   "url": "https://www.mozilla.org/MPL/2.0/",
+   "textAsset": "licenses/MPL-2.0.txt"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "Accompanist Drawable Painter library",
+   "coordinates": "com.google.accompanist:accompanist-drawablepainter",
+   "version": "0.36.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/google/accompanist/",
+   "copyright": "Google",
+   "notice": ""
+  },
+  {
+   "name": "Activity",
+   "coordinates": "androidx.activity:activity",
+   "version": "1.9.3",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Activity Compose",
+   "coordinates": "androidx.activity:activity-compose",
+   "version": "1.9.3",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Activity Kotlin Extensions",
+   "coordinates": "androidx.activity:activity-ktx",
+   "version": "1.9.3",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android App Startup Runtime",
+   "coordinates": "androidx.startup:startup-runtime",
+   "version": "1.1.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Arch-Common",
+   "coordinates": "androidx.arch.core:core-common",
+   "version": "2.2.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Arch-Runtime",
+   "coordinates": "androidx.arch.core:core-runtime",
+   "version": "2.2.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Emoji2 Compat",
+   "coordinates": "androidx.emoji2:emoji2",
+   "version": "1.3.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Emoji2 Compat view helpers",
+   "coordinates": "androidx.emoji2:emoji2-views-helper",
+   "version": "1.3.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Graphics Path",
+   "coordinates": "androidx.graphics:graphics-path",
+   "version": "1.0.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Resource Inspection - Annotations",
+   "coordinates": "androidx.resourceinspection:resourceinspection-annotation",
+   "version": "1.0.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Support AnimatedVectorDrawable",
+   "coordinates": "androidx.vectordrawable:vectordrawable-animated",
+   "version": "1.1.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://source.android.com",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Support ExifInterface",
+   "coordinates": "androidx.exifinterface:exifinterface",
+   "version": "1.3.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Support Library Cursor Adapter",
+   "coordinates": "androidx.cursoradapter:cursoradapter",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://source.android.com",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Support Library Custom View",
+   "coordinates": "androidx.customview:customview",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://source.android.com",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Support Library Drawer Layout",
+   "coordinates": "androidx.drawerlayout:drawerlayout",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://source.android.com",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Support Library Interpolators",
+   "coordinates": "androidx.interpolator:interpolator",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://source.android.com",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Support Library loader",
+   "coordinates": "androidx.loader:loader",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://source.android.com",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Support Library View Pager",
+   "coordinates": "androidx.viewpager:viewpager",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://source.android.com",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Support RecyclerView",
+   "coordinates": "androidx.recyclerview:recyclerview",
+   "version": "1.3.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Support VectorDrawable",
+   "coordinates": "androidx.vectordrawable:vectordrawable",
+   "version": "1.1.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://source.android.com",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Tracing",
+   "coordinates": "androidx.tracing:tracing",
+   "version": "1.2.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Android Tracing Runtime Kotlin Extensions",
+   "coordinates": "androidx.tracing:tracing-ktx",
+   "version": "1.2.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "AndroidX Autofill",
+   "coordinates": "androidx.autofill:autofill",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://source.android.com",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "AndroidX Futures",
+   "coordinates": "androidx.concurrent:concurrent-futures",
+   "version": "1.1.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://source.android.com",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "AndroidX Futures Kotlin Extensions",
+   "coordinates": "androidx.concurrent:concurrent-futures-ktx",
+   "version": "1.1.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://source.android.com",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "androidx.customview:poolingcontainer",
+   "coordinates": "androidx.customview:customview-poolingcontainer",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Annotation",
+   "coordinates": "androidx.annotation:annotation",
+   "version": "1.9.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Annotation",
+   "coordinates": "androidx.annotation:annotation-jvm",
+   "version": "1.9.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "AppCompat",
+   "coordinates": "androidx.appcompat:appcompat",
+   "version": "1.7.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "AppCompat Resources",
+   "coordinates": "androidx.appcompat:appcompat-resources",
+   "version": "1.7.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "AutoValue Annotations",
+   "coordinates": "com.google.auto.value:auto-value-annotations",
+   "version": "1.6.3",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://github.com/google/auto",
+   "copyright": "Google, Inc.",
+   "notice": ""
+  },
+  {
+   "name": "Biometric",
+   "coordinates": "androidx.biometric:biometric",
+   "version": "1.1.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Camera Core",
+   "coordinates": "androidx.camera:camera-core",
+   "version": "1.4.1",
+   "licenseKeys": [
+    "Apache-2.0",
+    "BSD-3-Clause-libyuv"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Camera Lifecycle",
+   "coordinates": "androidx.camera:camera-lifecycle",
+   "version": "1.4.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Camera Video",
+   "coordinates": "androidx.camera:camera-video",
+   "version": "1.4.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Camera View",
+   "coordinates": "androidx.camera:camera-view",
+   "version": "1.4.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Camera2",
+   "coordinates": "androidx.camera:camera-camera2",
+   "version": "1.4.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "coil",
+   "coordinates": "io.coil-kt.coil3:coil",
+   "version": "3.0.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/coil-kt/coil",
+   "copyright": "Coil Contributors",
+   "notice": ""
+  },
+  {
+   "name": "coil",
+   "coordinates": "io.coil-kt.coil3:coil-android",
+   "version": "3.0.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/coil-kt/coil",
+   "copyright": "Coil Contributors",
+   "notice": ""
+  },
+  {
+   "name": "coil-compose",
+   "coordinates": "io.coil-kt.coil3:coil-compose",
+   "version": "3.0.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/coil-kt/coil",
+   "copyright": "Coil Contributors",
+   "notice": ""
+  },
+  {
+   "name": "coil-compose",
+   "coordinates": "io.coil-kt.coil3:coil-compose-android",
+   "version": "3.0.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/coil-kt/coil",
+   "copyright": "Coil Contributors",
+   "notice": ""
+  },
+  {
+   "name": "coil-compose-core",
+   "coordinates": "io.coil-kt.coil3:coil-compose-core",
+   "version": "3.0.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/coil-kt/coil",
+   "copyright": "Coil Contributors",
+   "notice": ""
+  },
+  {
+   "name": "coil-compose-core",
+   "coordinates": "io.coil-kt.coil3:coil-compose-core-android",
+   "version": "3.0.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/coil-kt/coil",
+   "copyright": "Coil Contributors",
+   "notice": ""
+  },
+  {
+   "name": "coil-core",
+   "coordinates": "io.coil-kt.coil3:coil-core",
+   "version": "3.0.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/coil-kt/coil",
+   "copyright": "Coil Contributors",
+   "notice": ""
+  },
+  {
+   "name": "coil-core",
+   "coordinates": "io.coil-kt.coil3:coil-core-android",
+   "version": "3.0.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/coil-kt/coil",
+   "copyright": "Coil Contributors",
+   "notice": ""
+  },
+  {
+   "name": "coil-network-core",
+   "coordinates": "io.coil-kt.coil3:coil-network-core",
+   "version": "3.0.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/coil-kt/coil",
+   "copyright": "Coil Contributors",
+   "notice": ""
+  },
+  {
+   "name": "coil-network-core",
+   "coordinates": "io.coil-kt.coil3:coil-network-core-android",
+   "version": "3.0.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/coil-kt/coil",
+   "copyright": "Coil Contributors",
+   "notice": ""
+  },
+  {
+   "name": "coil-network-okhttp",
+   "coordinates": "io.coil-kt.coil3:coil-network-okhttp",
+   "version": "3.0.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/coil-kt/coil",
+   "copyright": "Coil Contributors",
+   "notice": ""
+  },
+  {
+   "name": "coil-network-okhttp",
+   "coordinates": "io.coil-kt.coil3:coil-network-okhttp-jvm",
+   "version": "3.0.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/coil-kt/coil",
+   "copyright": "Coil Contributors",
+   "notice": ""
+  },
+  {
+   "name": "collections",
+   "coordinates": "androidx.collection:collection",
+   "version": "1.4.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "collections",
+   "coordinates": "androidx.collection:collection-jvm",
+   "version": "1.4.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Collections Kotlin Extensions",
+   "coordinates": "androidx.collection:collection-ktx",
+   "version": "1.4.4",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Animation",
+   "coordinates": "androidx.compose.animation:animation",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Animation",
+   "coordinates": "androidx.compose.animation:animation-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Animation Core",
+   "coordinates": "androidx.compose.animation:animation-core",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Animation Core",
+   "coordinates": "androidx.compose.animation:animation-core-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Foundation",
+   "coordinates": "androidx.compose.foundation:foundation",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Foundation",
+   "coordinates": "androidx.compose.foundation:foundation-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Foundation",
+   "coordinates": "org.jetbrains.compose.foundation:foundation",
+   "version": "1.6.11",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/JetBrains/compose-jb",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "Compose Geometry",
+   "coordinates": "androidx.compose.ui:ui-geometry",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Geometry",
+   "coordinates": "androidx.compose.ui:ui-geometry-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Graphics",
+   "coordinates": "androidx.compose.ui:ui-graphics",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Graphics",
+   "coordinates": "androidx.compose.ui:ui-graphics-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Layouts",
+   "coordinates": "androidx.compose.foundation:foundation-layout",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Layouts",
+   "coordinates": "androidx.compose.foundation:foundation-layout-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Material Icons Core",
+   "coordinates": "androidx.compose.material:material-icons-core",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Material Icons Core",
+   "coordinates": "androidx.compose.material:material-icons-core-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Material Icons Extended",
+   "coordinates": "androidx.compose.material:material-icons-extended",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Material Icons Extended",
+   "coordinates": "androidx.compose.material:material-icons-extended-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Material Ripple",
+   "coordinates": "androidx.compose.material:material-ripple",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Material Ripple",
+   "coordinates": "androidx.compose.material:material-ripple-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Material3 Components",
+   "coordinates": "androidx.compose.material3:material3",
+   "version": "1.3.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Material3 Components",
+   "coordinates": "androidx.compose.material3:material3-android",
+   "version": "1.3.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Runtime",
+   "coordinates": "androidx.compose.runtime:runtime",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Runtime",
+   "coordinates": "androidx.compose.runtime:runtime-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Saveable",
+   "coordinates": "androidx.compose.runtime:runtime-saveable",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Saveable",
+   "coordinates": "androidx.compose.runtime:runtime-saveable-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose UI",
+   "coordinates": "androidx.compose.ui:ui",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose UI",
+   "coordinates": "androidx.compose.ui:ui-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose UI Preview Tooling",
+   "coordinates": "androidx.compose.ui:ui-tooling-preview",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose UI Preview Tooling",
+   "coordinates": "androidx.compose.ui:ui-tooling-preview-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose UI Text",
+   "coordinates": "androidx.compose.ui:ui-text",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose UI Text",
+   "coordinates": "androidx.compose.ui:ui-text-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Unit",
+   "coordinates": "androidx.compose.ui:ui-unit",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Unit",
+   "coordinates": "androidx.compose.ui:ui-unit-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Util",
+   "coordinates": "androidx.compose.ui:ui-util",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Compose Util",
+   "coordinates": "androidx.compose.ui:ui-util-android",
+   "version": "1.7.6",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Core",
+   "coordinates": "androidx.core:core",
+   "version": "1.15.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Core Kotlin Extensions",
+   "coordinates": "androidx.core:core-ktx",
+   "version": "1.15.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "DataStore",
+   "coordinates": "androidx.datastore:datastore",
+   "version": "1.1.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "DataStore",
+   "coordinates": "androidx.datastore:datastore-android",
+   "version": "1.1.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "DataStore Core",
+   "coordinates": "androidx.datastore:datastore-core",
+   "version": "1.1.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "DataStore Core",
+   "coordinates": "androidx.datastore:datastore-core-android",
+   "version": "1.1.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "DataStore Core Okio",
+   "coordinates": "androidx.datastore:datastore-core-okio",
+   "version": "1.1.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "DataStore Core Okio",
+   "coordinates": "androidx.datastore:datastore-core-okio-jvm",
+   "version": "1.1.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Experimental annotation",
+   "coordinates": "androidx.annotation:annotation-experimental",
+   "version": "1.4.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "fragment",
+   "coordinates": "androidx.fragment:fragment",
+   "version": "1.8.5",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Fragment Kotlin Extensions",
+   "coordinates": "androidx.fragment:fragment-ktx",
+   "version": "1.8.5",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "GeoNames",
+   "coordinates": "",
+   "version": "cities15000 / admin1CodesASCII / countryInfo, installed by the hub operator",
+   "licenseKeys": [
+    "CC-BY-4.0"
+   ],
+   "url": "https://www.geonames.org",
+   "copyright": "GeoNames (geonames.org)",
+   "notice": "Contains data from GeoNames (https://www.geonames.org), licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The data is used unchanged (populated places, region and country names)."
+  },
+  {
+   "name": "Guava InternalFutureFailureAccess and InternalFutures",
+   "coordinates": "com.google.guava:failureaccess",
+   "version": "1.0.2",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/google/guava",
+   "copyright": "Google",
+   "notice": ""
+  },
+  {
+   "name": "Guava ListenableFuture only",
+   "coordinates": "com.google.guava:listenablefuture",
+   "version": "9999.0-empty-to-avoid-conflict-with-guava",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/google/guava",
+   "copyright": "Google",
+   "notice": ""
+  },
+  {
+   "name": "Guava: Google Core Libraries for Java",
+   "coordinates": "com.google.guava:guava",
+   "version": "33.3.1-android",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/google/guava",
+   "copyright": "Google",
+   "notice": ""
+  },
+  {
+   "name": "JetBrains Java Annotations",
+   "coordinates": "org.jetbrains:annotations",
+   "version": "23.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/JetBrains/java-annotations",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "Jetpack WindowManager library Core Extensions",
+   "coordinates": "androidx.window.extensions.core:core",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Kotlin Android Extensions Runtime",
+   "coordinates": "org.jetbrains.kotlin:kotlin-android-extensions-runtime",
+   "version": "1.9.22",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/JetBrains/kotlin",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "Kotlin Stdlib",
+   "coordinates": "org.jetbrains.kotlin:kotlin-stdlib",
+   "version": "2.0.21",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/JetBrains/kotlin",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "Kotlin Stdlib Common",
+   "coordinates": "org.jetbrains.kotlin:kotlin-stdlib-common",
+   "version": "2.0.21",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/JetBrains/kotlin",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "Kotlin Stdlib Jdk7",
+   "coordinates": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+   "version": "1.8.22",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/JetBrains/kotlin",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "Kotlin Stdlib Jdk8",
+   "coordinates": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+   "version": "1.8.22",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/JetBrains/kotlin",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "kotlinx-coroutines-android",
+   "coordinates": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+   "version": "1.9.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/Kotlin/kotlinx.coroutines",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "kotlinx-coroutines-core",
+   "coordinates": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+   "version": "1.9.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/Kotlin/kotlinx.coroutines",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "kotlinx-coroutines-core",
+   "coordinates": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+   "version": "1.9.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/Kotlin/kotlinx.coroutines",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "kotlinx-serialization-core",
+   "coordinates": "org.jetbrains.kotlinx:kotlinx-serialization-core",
+   "version": "1.7.3",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/Kotlin/kotlinx.serialization",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "kotlinx-serialization-core",
+   "coordinates": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm",
+   "version": "1.7.3",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/Kotlin/kotlinx.serialization",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "kotlinx-serialization-json",
+   "coordinates": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+   "version": "1.7.3",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/Kotlin/kotlinx.serialization",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "kotlinx-serialization-json",
+   "coordinates": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm",
+   "version": "1.7.3",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/Kotlin/kotlinx.serialization",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "libyuv",
+   "coordinates": "",
+   "version": "as built into camera-core 1.4.1",
+   "licenseKeys": [
+    "BSD-3-Clause-libyuv"
+   ],
+   "url": "https://chromium.googlesource.com/libyuv/libyuv/",
+   "copyright": "Copyright 2011 The LibYuv Project Authors",
+   "notice": "Native code in camera-core's libimage_processing_util_jni.so"
+  },
+  {
+   "name": "Lifecycle Kotlin Extensions",
+   "coordinates": "androidx.lifecycle:lifecycle-runtime-ktx",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle Kotlin Extensions",
+   "coordinates": "androidx.lifecycle:lifecycle-runtime-ktx-android",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle LiveData",
+   "coordinates": "androidx.lifecycle:lifecycle-livedata",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle LiveData Core",
+   "coordinates": "androidx.lifecycle:lifecycle-livedata-core",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle Process",
+   "coordinates": "androidx.lifecycle:lifecycle-process",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle Runtime",
+   "coordinates": "androidx.lifecycle:lifecycle-runtime",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle Runtime",
+   "coordinates": "androidx.lifecycle:lifecycle-runtime-android",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle Runtime Compose",
+   "coordinates": "androidx.lifecycle:lifecycle-runtime-compose",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle Runtime Compose",
+   "coordinates": "androidx.lifecycle:lifecycle-runtime-compose-android",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle Service",
+   "coordinates": "androidx.lifecycle:lifecycle-service",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle ViewModel",
+   "coordinates": "androidx.lifecycle:lifecycle-viewmodel",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle ViewModel",
+   "coordinates": "androidx.lifecycle:lifecycle-viewmodel-android",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle ViewModel Compose",
+   "coordinates": "androidx.lifecycle:lifecycle-viewmodel-compose",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle ViewModel Compose",
+   "coordinates": "androidx.lifecycle:lifecycle-viewmodel-compose-android",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle ViewModel Kotlin Extensions",
+   "coordinates": "androidx.lifecycle:lifecycle-viewmodel-ktx",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle ViewModel with SavedState",
+   "coordinates": "androidx.lifecycle:lifecycle-viewmodel-savedstate",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle-Common",
+   "coordinates": "androidx.lifecycle:lifecycle-common",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle-Common",
+   "coordinates": "androidx.lifecycle:lifecycle-common-jvm",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Lifecycle-Common for Java 8",
+   "coordinates": "androidx.lifecycle:lifecycle-common-java8",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "LiveData Core Kotlin Extensions",
+   "coordinates": "androidx.lifecycle:lifecycle-livedata-core-ktx",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "LiveData Kotlin Extensions",
+   "coordinates": "androidx.lifecycle:lifecycle-livedata-ktx",
+   "version": "2.8.7",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Material Adaptive",
+   "coordinates": "androidx.compose.material3.adaptive:adaptive",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Material Adaptive",
+   "coordinates": "androidx.compose.material3.adaptive:adaptive-android",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Material Adaptive",
+   "coordinates": "androidx.compose.material3.adaptive:adaptive-layout",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Material Adaptive",
+   "coordinates": "androidx.compose.material3.adaptive:adaptive-layout-android",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Material Adaptive",
+   "coordinates": "androidx.compose.material3.adaptive:adaptive-navigation",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Material Adaptive",
+   "coordinates": "androidx.compose.material3.adaptive:adaptive-navigation-android",
+   "version": "1.0.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Material Adaptive Navigation Suite",
+   "coordinates": "androidx.compose.material3:material3-adaptive-navigation-suite",
+   "version": "1.3.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Material Adaptive Navigation Suite",
+   "coordinates": "androidx.compose.material3:material3-adaptive-navigation-suite-android",
+   "version": "1.3.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media",
+   "coordinates": "androidx.media:media",
+   "version": "1.7.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media3 common module",
+   "coordinates": "androidx.media3:media3-common",
+   "version": "1.5.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/androidx/media",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media3 Container module",
+   "coordinates": "androidx.media3:media3-container",
+   "version": "1.5.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/androidx/media",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media3 database module",
+   "coordinates": "androidx.media3:media3-database",
+   "version": "1.5.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/androidx/media",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media3 DataSource module",
+   "coordinates": "androidx.media3:media3-datasource",
+   "version": "1.5.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/androidx/media",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media3 decoder module",
+   "coordinates": "androidx.media3:media3-decoder",
+   "version": "1.5.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/androidx/media",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media3 Effect module",
+   "coordinates": "androidx.media3:media3-effect",
+   "version": "1.5.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/androidx/media",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media3 ExoPlayer module",
+   "coordinates": "androidx.media3:media3-exoplayer",
+   "version": "1.5.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/androidx/media",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media3 Extractor module",
+   "coordinates": "androidx.media3:media3-extractor",
+   "version": "1.5.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/androidx/media",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media3 Muxer module",
+   "coordinates": "androidx.media3:media3-muxer",
+   "version": "1.5.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/androidx/media",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media3 OkHttp DataSource module",
+   "coordinates": "androidx.media3:media3-datasource-okhttp",
+   "version": "1.5.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/androidx/media",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media3 Transformer module",
+   "coordinates": "androidx.media3:media3-transformer",
+   "version": "1.5.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/androidx/media",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Media3 UI module",
+   "coordinates": "androidx.media3:media3-ui",
+   "version": "1.5.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/androidx/media",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "okhttp",
+   "coordinates": "com.squareup.okhttp3:okhttp",
+   "version": "4.12.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/square/okhttp",
+   "copyright": "Square, Inc.",
+   "notice": ""
+  },
+  {
+   "name": "okio",
+   "coordinates": "com.squareup.okio:okio",
+   "version": "3.9.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/square/okio/",
+   "copyright": "Square, Inc.",
+   "notice": ""
+  },
+  {
+   "name": "okio",
+   "coordinates": "com.squareup.okio:okio-jvm",
+   "version": "3.9.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/square/okio/",
+   "copyright": "Square, Inc.",
+   "notice": ""
+  },
+  {
+   "name": "Paging-Common",
+   "coordinates": "androidx.paging:paging-common",
+   "version": "3.3.5",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Paging-Common",
+   "coordinates": "androidx.paging:paging-common-android",
+   "version": "3.3.5",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Paging-Common Kotlin Extensions",
+   "coordinates": "androidx.paging:paging-common-ktx",
+   "version": "3.3.5",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Paging-Compose",
+   "coordinates": "androidx.paging:paging-compose",
+   "version": "3.3.5",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Paging-Compose",
+   "coordinates": "androidx.paging:paging-compose-android",
+   "version": "3.3.5",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Paging-Runtime",
+   "coordinates": "androidx.paging:paging-runtime",
+   "version": "3.3.5",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Paging-Runtime Kotlin Extensions",
+   "coordinates": "androidx.paging:paging-runtime-ktx",
+   "version": "3.3.5",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Parcelize Runtime",
+   "coordinates": "org.jetbrains.kotlin:kotlin-parcelize-runtime",
+   "version": "1.9.22",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/JetBrains/kotlin",
+   "copyright": "JetBrains",
+   "notice": ""
+  },
+  {
+   "name": "Preferences DataStore",
+   "coordinates": "androidx.datastore:datastore-preferences",
+   "version": "1.1.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Preferences DataStore",
+   "coordinates": "androidx.datastore:datastore-preferences-android",
+   "version": "1.1.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Preferences DataStore Core",
+   "coordinates": "androidx.datastore:datastore-preferences-core",
+   "version": "1.1.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Preferences DataStore Core",
+   "coordinates": "androidx.datastore:datastore-preferences-core-jvm",
+   "version": "1.1.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Profile Installer",
+   "coordinates": "androidx.profileinstaller:profileinstaller",
+   "version": "1.4.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Public Suffix List",
+   "coordinates": "",
+   "version": "as bundled in okhttp 4.12.0 (okhttp3/internal/publicsuffix/publicsuffixes.gz)",
+   "licenseKeys": [
+    "MPL-2.0"
+   ],
+   "url": "https://publicsuffix.org/list/public_suffix_list.dat",
+   "copyright": "Mozilla Foundation and Public Suffix List contributors",
+   "notice": "Data file compiled from the Public Suffix List; source form at the URL given"
+  },
+  {
+   "name": "Room Kotlin Extensions",
+   "coordinates": "androidx.room:room-ktx",
+   "version": "2.6.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Room Paging",
+   "coordinates": "androidx.room:room-paging",
+   "version": "2.6.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Room-Common",
+   "coordinates": "androidx.room:room-common",
+   "version": "2.6.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Room-Runtime",
+   "coordinates": "androidx.room:room-runtime",
+   "version": "2.6.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "Saved State",
+   "coordinates": "androidx.savedstate:savedstate",
+   "version": "1.2.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "SavedState Kotlin Extensions",
+   "coordinates": "androidx.savedstate:savedstate-ktx",
+   "version": "1.2.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "SQLite",
+   "coordinates": "androidx.sqlite:sqlite",
+   "version": "2.4.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "SQLite Framework Integration",
+   "coordinates": "androidx.sqlite:sqlite-framework",
+   "version": "2.4.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "VersionedParcelable",
+   "coordinates": "androidx.versionedparcelable:versionedparcelable",
+   "version": "1.1.1",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "http://source.android.com",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "WindowManager",
+   "coordinates": "androidx.window:window",
+   "version": "1.3.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "WindowManager Core",
+   "coordinates": "androidx.window:window-core",
+   "version": "1.3.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "WindowManager Core",
+   "coordinates": "androidx.window:window-core-android",
+   "version": "1.3.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "WorkManager Kotlin Extensions",
+   "coordinates": "androidx.work:work-runtime-ktx",
+   "version": "2.10.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "WorkManager Runtime",
+   "coordinates": "androidx.work:work-runtime",
+   "version": "2.10.0",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://cs.android.com/androidx/platform/frameworks/support",
+   "copyright": "The Android Open Source Project",
+   "notice": ""
+  },
+  {
+   "name": "ZXing Core",
+   "coordinates": "com.google.zxing:core",
+   "version": "3.5.3",
+   "licenseKeys": [
+    "Apache-2.0"
+   ],
+   "url": "https://github.com/zxing/zxing",
+   "copyright": "ZXing Authors",
+   "notice": ""
+  }
+ ]
+}

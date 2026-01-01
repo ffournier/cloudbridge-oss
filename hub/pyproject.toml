@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudbridge-hub"
+version = "0.4.0"
+description = "CloudBridge Hub: always-on server between the Android app and the Mac Photos connector"
+requires-python = ">=3.12"
+
+[project.scripts]
+cloudbridge-hub = "cloudbridge_hub.cli:main"
+
+[tool.setuptools]
+packages = ["cloudbridge_hub", "cloudbridge_hub.modules"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]

@@ -1,0 +1,40 @@
+# Contributors
+
+Thank you to everyone who has helped with code, reviews, documentation, translations, design, testing, security and
+triage. Every type of contribution counts: see [docs/community/recognition.md](docs/community/recognition.md).
+
+## Maintainers
+
+| Name | Area | Since |
+|---|---|---|
+| Francesco Tripepi ([@francescotripepi](https://github.com/francescotripepi)) | Project lead, all areas | 0.4.1 |
+
+## Triagers
+
+None yet. See [GOVERNANCE.md](GOVERNANCE.md) and
+[docs/community/maintainer-onboarding.md](docs/community/maintainer-onboarding.md).
+
+## All contributors
+
+This table follows the [all-contributors](https://allcontributors.org/) specification and is generated from
+`.all-contributorsrc` (all-contributors CLI or bot). Edit it through the tool, or keep the format when editing by hand.
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center">No contributors listed yet. Yours could be the first.</td>
+    </tr>
+  </tbody>
+</table>
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+The Git history (`git shortlog -sne`) is the authoritative record of code contributions.
+
+## Emeritus
+
+None yet.

@@ -1,0 +1,30 @@
+# Code owners. Add maintainer handles or teams here as maintainers join (see GOVERNANCE.md); branch protection can
+# then require review from code owners.
+
+*                                   @francescotripepi
+
+# Components
+/hub/                               @francescotripepi
+/deploy/                            @francescotripepi
+/android/                           @francescotripepi
+/bridge/                            @francescotripepi
+/docs/                              @francescotripepi
+
+# Security-sensitive paths (also need a security review, see CONTRIBUTING.md)
+/hub/cloudbridge_hub/security.py    @francescotripepi
+/hub/cloudbridge_hub/tlsutil.py     @francescotripepi
+/hub/cloudbridge_hub/netpolicy.py   @francescotripepi
+/hub/cloudbridge_hub/visibility.py  @francescotripepi
+/hub/cloudbridge_hub/db.py          @francescotripepi
+/hub/cloudbridge_hub/private_*.py   @francescotripepi
+/hub/cloudbridge_hub/backupcrypt.py @francescotripepi
+/hub/cloudbridge_hub/modules/       @francescotripepi
+/android/core/network/              @francescotripepi
+/android/core/security/             @francescotripepi
+/android/core/modulekit/            @francescotripepi
+/android/feature/private/           @francescotripepi
+/bridge/Sources/BridgeCore/Private*.swift   @francescotripepi
+/bridge/Sources/BridgeCore/HubClient.swift  @francescotripepi
+/bridge/Sources/BridgeCore/Credentials.swift @francescotripepi
+/bridge/Sources/BridgeCore/Modules/  @francescotripepi
+/.github/                           @francescotripepi

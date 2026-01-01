@@ -1,0 +1,41 @@
+CloudBridge
+Copyright (C) 2026 CloudBridge contributors
+
+Licence: GNU Affero General Public License v3.0 only (SPDX identifier AGPL-3.0-only)
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU
+Affero General Public License as published by the Free Software Foundation, version 3 of the
+License only.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details. You should have received a copy of the GNU Affero General Public License along with this program (the
+LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+
+If you run a modified version of the hub and let other people interact with it over a network, section 13 of the
+licence requires you to offer them the Corresponding Source of your version.
+
+Trademarks: Apple, iCloud, Photos and macOS are trademarks of Apple Inc. Android and Google Play are trademarks of
+Google LLC. The licence grants no rights to the CloudBridge name or logo.
+
+
+Third-party material
+====================
+
+The third-party components shipped in the Android app, the hub image and the Mac connector, with versions,
+licences, sources, copyright holders and the required attributions, are listed in THIRD_PARTY_NOTICES.md
+(machine-readable: THIRD_PARTY_NOTICES.json). docs/THIRD_PARTY_LICENSES_BUILD.md also lists test and
+build-tooling dependencies, which are not distributed.
+Binary distributions (for example an APK or a container image) must also carry the notices that those dependencies
+require, in particular the NOTICE files of Apache-2.0 components.
+
+Gradle wrapper (android/gradlew, android/gradlew.bat, android/gradle/wrapper/)
+  Copyright 2015-2021 the original authors. Licensed under the Apache License, Version 2.0
+  (LICENSES/Apache-2.0.txt). Unmodified.
+
+GeoNames geographical database (offline place names on the hub)
+  Place names come from GeoNames (https://www.geonames.org), licensed under the Creative Commons Attribution 4.0
+  International licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The data files are not part of
+  this repository: the hub reads them from the directory set by CB_PLACES_DIR. The hub uses only populated places (feature class P)
+  and the region and country name tables, unchanged. Anyone who distributes a hub build or image that contains the
+  GeoNames files must keep this attribution.

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 CloudBridge contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- CloudBridge Beta (build type "beta", applicationId app.cloudbridge.android.beta): its own launcher label. -->
+<resources>
+    <string name="app_name">CloudBridge Beta</string>
+</resources>
