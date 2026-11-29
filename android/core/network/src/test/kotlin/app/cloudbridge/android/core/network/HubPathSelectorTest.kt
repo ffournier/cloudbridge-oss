@@ -246,12 +246,14 @@ class HubPathSelectorTest {
             .addSubjectAlternativeName("127.0.0.1").signedBy(signer).build()
         return MockWebServer().apply {
             useHttps(HandshakeCertificates.Builder().heldCertificate(leaf).build().sslSocketFactory(), false)
-            start()
+            // Bind to the IPv4 loopback explicitly: on some CI hosts `localhost` resolves to ::1, whose canonical name
+            // (e.g. "ip6-localhost") is not in the test certificate.
+            start(InetAddress.getByName("127.0.0.1"), 0)
         }
     }
 
     private fun prober(s: MockWebServer) = PinnedHealthProber(
-        HubEndpoint(s.hostName, s.port),
+        HubEndpoint("127.0.0.1", s.port),
         CaPinning.pinnedTrustManager(hubCa.certificate.encoded, CaPinning.sha256Hex(hubCa.certificate.encoded)),
     )
 

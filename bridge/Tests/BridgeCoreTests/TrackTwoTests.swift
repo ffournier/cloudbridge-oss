@@ -121,7 +121,8 @@ final class TrackTwoTests: XCTestCase {
         XCTAssertEqual(LibraryIndexer.subtypeNames([.photoLive, .photoHDR]), ["live", "hdr"])
         XCTAssertEqual(LibraryIndexer.subtypeNames([.videoHighFrameRate, .videoTimelapse, .videoCinematic, .videoScreenRecording]),
                        ["slomo", "timelapse", "cinematic", "screen_recording"])
-        XCTAssertEqual(LibraryIndexer.subtypeNames([.photoAnimation, .spatialMedia, .photoDepthEffect, .photoScreenshot]),
+        // PhotoAnimation by raw value (1 << 6): its Swift name is missing in the macOS 26 SDK.
+        XCTAssertEqual(LibraryIndexer.subtypeNames([PHAssetMediaSubtype(rawValue: 1 << 6), .spatialMedia, .photoDepthEffect, .photoScreenshot]),
                        ["screenshot", "portrait", "animated", "spatial"])
         XCTAssertEqual(LibraryIndexer.subtypeNames([.videoStreamed]), [])
     }
