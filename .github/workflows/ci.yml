@@ -159,7 +159,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Test, lint and build (no signing configuration: the release APK is unsigned)
+      - name: "Test, lint and build (no signing configuration: the release APK is unsigned)"
         working-directory: android
         run: ./gradlew --no-daemon testDebugUnitTest testReleaseUnitTest :core:edit:test lint assembleDebug assembleRelease
 

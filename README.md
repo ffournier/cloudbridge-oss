@@ -115,7 +115,8 @@ Then build and pair the Mac connector, and build and pair the Android app:
 - [Mac connector](docs/install/macos-connector.md)
 - [Android app](docs/install/android.md)
 
-No release binaries or container images are published yet; you build every component from source. Nightly CI keeps
+Each release attaches a signed Android APK; verify its signature as described in [docs/signing.md](docs/signing.md).
+The hub and the Mac connector are built from source, and no container images are published yet. Nightly CI keeps
 unsigned test APKs as workflow artifacts ([docs/release-channels.md](docs/release-channels.md)).
 Contributors can start with the [developer quick start](docs/quickstart.md), which needs no Apple device.
 

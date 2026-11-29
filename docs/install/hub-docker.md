@@ -19,7 +19,7 @@ address. The examples use `192.0.2.10` for the host address and `/srv/cloudbridg
 | linux/arm64 (aarch64) | Verified by the project: dependency hashes installed and the full test suite run |
 | linux/amd64 (x86_64) | The image builds for linux/amd64, with every dependency installed from hash-pinned wheels. Under QEMU emulation 647 of 653 hub tests pass; the other 6 are latency benchmarks and tests bound to the connector heartbeat window, which the roughly 15x slower emulation exceeds. Not yet verified on native hardware; CI runs a non-blocking native amd64 job. Please report results from real amd64 hosts |
 
-The image is always built locally and natively (`docker compose build`). No release binaries or container images are
+The image is always built locally and natively (`docker compose build`). No hub container images are
 published yet ([release-channels.md](../release-channels.md#hub-images)). Build the image on the machine that runs it.
 
 `pip` installs with `--require-hashes --no-deps --only-binary=:all:`. If installation fails with a hash mismatch, do

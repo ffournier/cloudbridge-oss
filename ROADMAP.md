@@ -107,7 +107,8 @@ Commit to stability.
   pass; the other 6 are latency benchmarks and heartbeat-window tests that the ~15x slower emulation exceeds. amd64
   has not yet been verified on native hardware; CI runs a non-blocking native amd64 job. Please report results
   from real amd64 hosts.
-- No release binaries or container images are published yet. Publishing a hub image first needs the image's
+- Releases attach a signed Android APK only; the hub and the Mac connector are built from source, and no container
+  images are published yet. Publishing a hub image first needs the image's
   licence obligations met (Debian base and numpy's libgfortran source offer; [docs/release-channels.md](docs/release-channels.md)).
 - Write-back to Apple Photos is disabled in every component; the camera-backup import is the only library change.
 - The local AI sidecar is not in this repository yet; the hub's optional `ai` module is off by default.
