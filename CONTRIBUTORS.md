@@ -14,6 +14,17 @@ triage. Every type of contribution counts: see [docs/community/recognition.md](d
 None yet. See [GOVERNANCE.md](GOVERNANCE.md) and
 [docs/community/maintainer-onboarding.md](docs/community/maintainer-onboarding.md).
 
+## Founding Contributors
+
+The first 25 people whose work makes CloudBridge better in a lasting way, recognised as described in
+[docs/community/founding-contributors.md](docs/community/founding-contributors.md). Recognition only: no rewards.
+
+| Slot | Contributor | Qualifying contribution | Type | Confirmed | Reviewed by |
+|---|---|---|---|---|---|
+| 1 | Open | | | | |
+
+Slots are numbered in the order contributions are confirmed. The program closes when slot 25 is filled.
+
 ## All contributors
 
 This table follows the [all-contributors](https://allcontributors.org/) specification and is generated from
