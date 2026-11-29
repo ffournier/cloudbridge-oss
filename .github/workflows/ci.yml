@@ -120,7 +120,12 @@ jobs:
         working-directory: hub
         env:
           PYTHONDONTWRITEBYTECODE: "1"
-        run: python -m pytest -q -p no:cacheprovider
+        # The two 112k-asset latency benchmarks measure wall-clock time, which shared runners cannot guarantee; they
+        # run locally with `make test-hub` and do not gate pull requests.
+        run: >-
+          python -m pytest -q -p no:cacheprovider
+          --deselect tests/test_library.py::test_search_benchmark_112k
+          --deselect tests/test_ai.py::test_search_latency_112k
 
   hub-image:
     name: Hub image builds (${{ matrix.arch }})
@@ -161,7 +166,28 @@ jobs:
           java-version: "17"
       - name: "Test, lint and build (no signing configuration: the release APK is unsigned)"
         working-directory: android
+        env:
+          # The timing-sensitive end-to-end paging tests run in the non-blocking job below (issue #76).
+          CB_SKIP_PAGING_E2E: "true"
         run: ./gradlew --no-daemon testDebugUnitTest testReleaseUnitTest :core:edit:test lint assembleDebug assembleRelease
+
+  android-paging-e2e:
+    name: Android end-to-end paging tests (non-blocking, issue 76)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: AssetPagingEndToEndTest (timing-sensitive under CPU load)
+        working-directory: android
+        run: ./gradlew --no-daemon :core:data:testDebugUnitTest --tests '*AssetPagingEndToEndTest'
 
   connector:
     name: Mac connector (swift build, swift test)

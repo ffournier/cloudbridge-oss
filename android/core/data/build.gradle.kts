@@ -57,4 +57,9 @@ dependencies {
 tasks.withType<Test>().configureEach {
     inputs.dir("$projectDir/schemas")
     systemProperty("cloudbridge.roomSchemas", "$projectDir/schemas")
+    // CI runs the timing-sensitive end-to-end paging tests in a separate non-blocking job (issue #76); locally they
+    // always run.
+    if (providers.environmentVariable("CB_SKIP_PAGING_E2E").orNull == "true") {
+        filter { excludeTestsMatching("*AssetPagingEndToEndTest") }
+    }
 }

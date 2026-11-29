@@ -46,7 +46,9 @@ public final class LibraryIndexer: @unchecked Sendable {
         if st.contains(.photoHDR) { out.append("hdr") }
         if st.contains(.photoPanorama) { out.append("panorama") }
         if st.contains(.photoDepthEffect) { out.append("portrait") }
-        if st.contains(.photoAnimation) { out.append("animated") }
+        // PHAssetMediaSubtypePhotoAnimation (1 << 6, macOS 10.15+). Its Swift name differs between SDKs (missing as
+        // `.photoAnimation` in the macOS 26 SDK), so the raw value keeps the connector building on every SDK.
+        if st.contains(PHAssetMediaSubtype(rawValue: 1 << 6)) { out.append("animated") }
         if st.contains(.spatialMedia) { out.append("spatial") }
         if st.contains(.videoHighFrameRate) { out.append("slomo") }
         if st.contains(.videoTimelapse) { out.append("timelapse") }
