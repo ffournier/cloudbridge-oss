@@ -19,6 +19,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     permissions:
+      actions: read          # the CodeQL action reads the workflow run; without it, pull request runs fail
       contents: read
       security-events: write
     strategy:

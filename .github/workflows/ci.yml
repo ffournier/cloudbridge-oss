@@ -74,10 +74,17 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_USER: ${{ github.event.pull_request.user.login }}
         run: |
           fail=0
           for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
             author="$(git log -1 --format='%an <%ae>' "$c")"
+            # Dependabot signs off as support@github.com, not as its author address. Only in PRs opened by
+            # dependabot[bot] (a contributor cannot set the PR author), accept that exact sign-off line instead.
+            if [ "$PR_USER" = "dependabot[bot]" ] && \
+               [ "$author" = "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>" ]; then
+              author="dependabot[bot] <support@github.com>"
+            fi
             if ! git log -1 --format='%B' "$c" | grep -qiF "Signed-off-by: $author"; then
               echo "::error::commit $c has no 'Signed-off-by: $author' line (use git commit -s)"
               fail=1
