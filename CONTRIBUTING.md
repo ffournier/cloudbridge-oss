@@ -134,6 +134,9 @@ Security fixes may be prepared privately (see [SECURITY.md](SECURITY.md)) and me
 These are as valuable as code. Look for issues labelled `translation`, `accessibility` and `documentation`. Please
 keep user-facing text short, plain and free of marketing language.
 
+What every label means, how to claim an issue, and how inactive items are handled (nothing is closed automatically):
+[docs/community/labels-and-triage.md](docs/community/labels-and-triage.md).
+
 ## Questions
 
 Use GitHub Discussions (see [docs/community/discussions.md](docs/community/discussions.md)). Issues are for actionable
