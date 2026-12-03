@@ -3,7 +3,6 @@
 
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
 }
 
@@ -18,8 +17,8 @@ android {
     namespace = "app.cloudbridge.android.core.data"
     if (migrationTest) {
         sourceSets.getByName("androidTest").apply {
-            java.srcDir("src/migrationTest/kotlin")
-            assets.srcDir("$projectDir/schemas") // MigrationTestHelper reads the exported schemas as assets
+            kotlin.directories += "src/migrationTest/kotlin"
+            assets.directories += "$projectDir/schemas" // MigrationTestHelper reads the exported schemas as assets
         }
     }
 }
@@ -49,7 +48,6 @@ dependencies {
         androidTestImplementation(libs.androidx.room.testing)
         androidTestImplementation(libs.androidx.test.runner)
         androidTestImplementation(libs.androidx.test.ext.junit)
-        androidTestImplementation(libs.junit)
     }
 }
 

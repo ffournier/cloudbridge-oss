@@ -5,7 +5,6 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
 
@@ -115,8 +114,8 @@ android {
     // types in hiddenAlbumBuildTypes. Debug keeps src/debug (no variant additions) and its own src/testDebug.
     sourceSets {
         for (bt in hiddenAlbumBuildTypes) {
-            getByName(bt).java.srcDir("src/hiddenAlbum/kotlin")
-            getByName("test${bt.replaceFirstChar { it.uppercase() }}").java.srcDir("src/testHiddenAlbum/kotlin")
+            getByName(bt).kotlin.directories += "src/hiddenAlbum/kotlin"
+            getByName("test${bt.replaceFirstChar { it.uppercase() }}").kotlin.directories += "src/testHiddenAlbum/kotlin"
         }
     }
 

@@ -153,7 +153,6 @@ private fun Modifier.pinchToChangeColumns(columns: Int, onChange: (Int) -> Unit)
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun PhotoGrid(
     items: LazyPagingItems<GridItem>,
@@ -228,8 +227,8 @@ internal fun PhotoGrid(
                         Thumb(
                             item.asset,
                             thumbUrl(item.asset.id),
-                            onOpen = { a -> if (selecting) selection?.toggle(a.id) else onOpen(a) },
-                            selected = if (selecting) item.asset.id in selection!!.ids else null,
+                            onOpen = { a -> if (selecting) selection.toggle(a.id) else onOpen(a) },
+                            selected = if (selecting) item.asset.id in selection.ids else null,
                         )
                     }
                     null -> Box(Modifier.aspectRatio(1f).background(MaterialTheme.colorScheme.surfaceContainer))
