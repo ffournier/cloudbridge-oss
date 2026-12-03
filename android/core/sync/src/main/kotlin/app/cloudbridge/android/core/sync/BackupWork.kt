@@ -306,7 +306,7 @@ object DeviceConditionsProbe {
         val cm = context.getSystemService(android.net.ConnectivityManager::class.java)
         val caps = runCatching { cm?.getNetworkCapabilities(cm.activeNetwork) }.getOrNull()
         val connected = caps?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
-        val unmetered = connected && caps?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED) == true
+        val unmetered = connected && caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
         val bm = context.getSystemService(android.os.BatteryManager::class.java)
         val charging = bm?.isCharging == true
         val level = bm?.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: 100

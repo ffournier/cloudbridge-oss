@@ -66,7 +66,7 @@ class HiddenAlbumPackagingTest {
     fun hostSourceSetBelongsToExactlyThoseBuildTypes() {
         val sets = block("sourceSets {")
         assertTrue(sets.contains("for (bt in hiddenAlbumBuildTypes)"))
-        assertTrue(sets.contains("getByName(bt).java.srcDir(\"src/hiddenAlbum/kotlin\")"))
+        assertTrue(sets.contains("getByName(bt).kotlin.directories += \"src/hiddenAlbum/kotlin\""))
         assertEquals(1, Regex("src/hiddenAlbum/kotlin").findAll(build).count())
         assertFalse(sets.contains("getByName(\"debug\")"))
         // Debug has its own NoVariantExtension; nothing else provides `variantExtension`.

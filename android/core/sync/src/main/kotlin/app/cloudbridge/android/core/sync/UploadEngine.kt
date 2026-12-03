@@ -345,9 +345,8 @@ class UploadEngine(
 
     /** Connectivity failures only; a local read error (file truncated, permission) is an ordinary counted retry. */
     private fun isConnectivity(e: IOException): Boolean = e is java.net.ConnectException ||
-        e is java.net.SocketTimeoutException || e is java.net.UnknownHostException ||
-        e is java.net.NoRouteToHostException || e is java.net.SocketException ||
-        (e is java.io.InterruptedIOException && e !is java.io.FileNotFoundException)
+            e is java.net.SocketTimeoutException || e is java.net.UnknownHostException ||
+            e is java.net.NoRouteToHostException || e is java.net.SocketException || e is java.io.InterruptedIOException
 
     /** Retry later without consuming an attempt (the backoff stays at its current step). */
     private fun waitForHub(item: UploadEntity, reason: String): UploadEntity = item.copy(

@@ -41,6 +41,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.ViewSidebar
 import androidx.compose.material.icons.outlined.ArrowUpward
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Close
@@ -56,7 +57,6 @@ import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.ViewSidebar
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -913,7 +913,7 @@ private fun GridPane(
                     onCheckedChange = { onToggleLibrary() },
                     modifier = Modifier.semantics { stateDescription = if (libraryShown) "Library shown" else "Library hidden" },
                 ) {
-                    Icon(Icons.Outlined.ViewSidebar, contentDescription = "Library")
+                    Icon(Icons.AutoMirrored.Outlined.ViewSidebar, contentDescription = "Library")
                 }
             }
             Column(Modifier.weight(1f)) {
@@ -1113,7 +1113,7 @@ private fun AlbumCover(album: AlbumEntity, section: AlbumSection, thumbUrl: (Str
         Modifier.size(36.dp).clip(MaterialTheme.shapes.extraSmall).background(MaterialTheme.colorScheme.surfaceContainerHigh),
         contentAlignment = Alignment.Center,
     ) {
-        if (loader != null && url != null && coverId != null) {
+        if (loader != null && url != null) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current).data(url)
                     .memoryCacheKey(HubImageKeys.thumb(coverId)).diskCacheKey(HubImageKeys.thumb(coverId)).build(),
