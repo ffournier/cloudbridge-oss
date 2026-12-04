@@ -69,6 +69,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -87,6 +88,7 @@ import app.cloudbridge.android.core.modulekit.ModuleGate
 import app.cloudbridge.android.core.modulekit.ModuleGateMessage
 import app.cloudbridge.android.core.modulekit.ModuleMessages
 import app.cloudbridge.android.core.modulekit.ModuleRefreshBox
+import kotlinx.coroutines.launch
 
 /** Read-only Contacts (docs/modules/APPLE_MODULES.md §5.3): alphabetical list with search, then the contact card. */
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
@@ -97,6 +99,7 @@ fun ContactsRoute(viewModel: ContactsViewModel, modifier: Modifier = Modifier) {
     val refreshing by viewModel.controller.refreshing.collectAsStateWithLifecycle()
     val message by viewModel.controller.message.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
     ModuleMessages(message, snackbar, viewModel.controller::consumeMessage)
     val navigator = rememberListDetailPaneScaffoldNavigator<String>()
 
@@ -104,8 +107,10 @@ fun ContactsRoute(viewModel: ContactsViewModel, modifier: Modifier = Modifier) {
         if (gate !is ModuleGate.Ready && navigator.canNavigateBack()) navigator.navigateBack()
     }
     BackHandler(navigator.canNavigateBack()) {
-        navigator.navigateBack()
-        viewModel.open(null)
+        coroutineScope.launch {
+            navigator.navigateBack()
+            viewModel.open(null)
+        }
     }
     val listVisible = navigator.scaffoldValue[ListDetailPaneScaffoldRole.List] == PaneAdaptedValue.Expanded
     val detailVisible = navigator.scaffoldValue[ListDetailPaneScaffoldRole.Detail] == PaneAdaptedValue.Expanded
@@ -126,8 +131,10 @@ fun ContactsRoute(viewModel: ContactsViewModel, modifier: Modifier = Modifier) {
                         listPane = {
                             AnimatedPane {
                                 ContactList(state, viewModel, onOpen = { id ->
-                                    viewModel.open(id)
-                                    navigator.navigateTo(ListDetailPaneScaffoldRole.Detail, id)
+                                    coroutineScope.launch {
+                                        viewModel.open(id)
+                                        navigator.navigateTo(ListDetailPaneScaffoldRole.Detail, id)
+                                    }
                                 })
                             }
                         },
@@ -137,8 +144,10 @@ fun ContactsRoute(viewModel: ContactsViewModel, modifier: Modifier = Modifier) {
                                     if (detailVisible) MessageState(Icons.Outlined.Person, "Choose a contact", "Pick someone from the list to see their card.")
                                 } else {
                                     ContactCard(state, showBack = !listVisible, onBack = {
-                                        navigator.navigateBack()
-                                        viewModel.open(null)
+                                        coroutineScope.launch {
+                                            navigator.navigateBack()
+                                            viewModel.open(null)
+                                        }
                                     })
                                 }
                             }

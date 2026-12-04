@@ -5,6 +5,9 @@ package app.cloudbridge.android.feature.privategallery
 
 import android.content.ContextWrapper
 import coil3.request.CachePolicy
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.setMain
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import org.junit.Assert.assertEquals
@@ -16,6 +19,10 @@ import org.junit.Test
 
 class PrivateImageLoaderTest {
     private val api = PrivateHubClient("https://hub.invalid:8640/".toHttpUrl(), OkHttpClient()).content(TestGrants.grant())
+
+    init {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+    }
 
     @Test
     fun privateLoaderHasNoDiskCacheAndSmallMemoryCache() {
