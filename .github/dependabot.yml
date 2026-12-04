@@ -4,6 +4,14 @@
 version: 2
 # Every update is a pull request that goes through CI and review. Hash-pinned Python requirements: Dependabot updates
 # both the version and the hashes; check that x86_64 and aarch64 wheel hashes are both present before merging.
+#
+# Grouping (docs/governance/dependency-policy.md):
+# - Patch updates of ordinary dependencies are grouped into one PR per ecosystem. These are the only PRs that
+#   .github/workflows/dependabot-automerge.yml may queue for auto-merge, and only after every required check passes.
+# - Minor updates of related libraries are grouped to reduce noise, but always need a maintainer's review.
+# - Major updates and security-sensitive dependencies (TLS and networking, database, crypto, authentication, pairing,
+#   build toolchain) are never grouped: each one is its own PR and needs a maintainer's review.
+#   Keep the exclude-patterns below in sync with SENSITIVE in dependabot-automerge.yml.
 updates:
   - package-ecosystem: pip
     directory: /hub
@@ -11,6 +19,23 @@ updates:
       interval: weekly
     labels: ["dependencies", "backend"]
     open-pull-requests-limit: 5
+    groups:
+      hub-patch:
+        applies-to: version-updates
+        update-types: ["patch"]
+        patterns: ["*"]
+        exclude-patterns:
+          - "cryptography"
+          - "cffi"
+          - "pycparser"
+          - "fastapi"
+          - "starlette"
+          - "uvicorn"
+          - "h11"
+          - "pydantic*"
+          - "anyio"
+          - "idna"
+          - "qrcode"
 
   - package-ecosystem: gradle
     directory: /android
@@ -18,6 +43,44 @@ updates:
       interval: weekly
     labels: ["dependencies", "android"]
     open-pull-requests-limit: 5
+    groups:
+      android-patch:
+        applies-to: version-updates
+        update-types: ["patch"]
+        patterns: ["*"]
+        exclude-patterns:
+          - "com.squareup.okhttp3:*"
+          - "io.coil-kt.coil3:coil-network-okhttp"
+          - "androidx.media3:media3-datasource-okhttp"
+          - "androidx.room:*"
+          - "androidx.sqlite:*"
+          - "org.xerial:sqlite-jdbc"
+          - "androidx.biometric:*"
+          - "androidx.datastore:*"
+          - "androidx.work:*"
+          - "androidx.camera:*"
+          - "com.squareup.okio:*"
+          - "com.google.zxing:*"
+          - "com.android.*"
+          - "org.jetbrains.kotlin*"
+          - "com.google.devtools.ksp"
+          - "gradle-wrapper"
+      androidx-minor:
+        applies-to: version-updates
+        update-types: ["minor"]
+        patterns: ["androidx.*"]
+        exclude-patterns:
+          - "androidx.media3:media3-datasource-okhttp"
+          - "androidx.room:*"
+          - "androidx.sqlite:*"
+          - "androidx.biometric:*"
+          - "androidx.datastore:*"
+          - "androidx.work:*"
+          - "androidx.camera:*"
+      kotlinx-minor:
+        applies-to: version-updates
+        update-types: ["minor"]
+        patterns: ["org.jetbrains.kotlinx:*"]
 
   - package-ecosystem: swift
     directory: /bridge
@@ -25,11 +88,18 @@ updates:
       interval: monthly
     labels: ["dependencies", "macos"]
 
+  # Actions are pinned by full commit SHA. Grouped into one PR a week; always reviewed (they run with repository
+  # tokens), never auto-merged.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     labels: ["dependencies", "ci"]
+    groups:
+      actions:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+        patterns: ["*"]
 
   - package-ecosystem: docker
     directory: /hub

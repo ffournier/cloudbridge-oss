@@ -1,0 +1,139 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Queues low-risk Dependabot patch updates for auto-merge. Policy: docs/governance/dependency-policy.md.
+#
+# What this workflow can do: label a Dependabot PR and turn GitHub's auto-merge on or off for it.
+# What it cannot do: merge anything itself, skip or weaken a check, or satisfy branch protection. GitHub merges an
+# auto-merge PR only when every required status check on `main` has passed and the required review exists. A failing
+# check (including CodeQL, gitleaks, dependency review and DCO) keeps the PR open.
+#
+# Eligible = all of:
+#   - opened by dependabot[bot] from a branch in this repository, with commits verified as Dependabot's;
+#   - ecosystem gradle or pip (actions, docker and swift always need a maintainer);
+#   - every updated dependency is a semver *patch* version update;
+#   - no dependency matches SENSITIVE (TLS/networking, database, crypto, authentication, pairing, build toolchain);
+#   - the package's maintainers did not change in this release.
+# Every run first turns auto-merge off; it is turned back on only if this run finds the PR eligible. Anything else
+# waits for a maintainer.
+#
+# The code checks out nothing and runs nothing from the pull request.
+
+name: Dependabot auto-merge (patch only)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+# No cancel-in-progress: every run starts by turning auto-merge off (fail closed), so a cancelled or failed run can
+# never leave an earlier "eligible" decision in place for a newer commit.
+concurrency:
+  group: dependabot-automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  policy:
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write       # gh pr merge --auto / --disable-auto
+      pull-requests: write  # labels, and the optional approval below
+    steps:
+      - name: Fail closed (turn auto-merge off until this run decides)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr merge "$PR_URL" --disable-auto 2>/dev/null || true
+          gh pr edit "$PR_URL" --remove-label "automerge: eligible" 2>/dev/null || true
+
+      - name: Every commit is Dependabot's and signature-verified
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          commits="$(gh api "repos/$REPO/pulls/$PR_NUMBER/commits?per_page=100")"
+          bad="$(jq '[.[] | select(.author.login != "dependabot[bot]" or .committer.login != "web-flow" and .committer.login != "dependabot[bot]" or .commit.verification.verified != true)] | length' <<<"$commits")"
+          last="$(jq -r '.[-1].sha' <<<"$commits")"
+          if [ "$bad" != "0" ] || [ "$last" != "$HEAD_SHA" ]; then
+            echo "::error::A commit on this PR is not a verified Dependabot commit (or the head moved); leaving it to a maintainer."
+            exit 1
+          fi
+
+      - name: Read Dependabot metadata
+        id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Apply the patch-only policy
+        id: decide
+        env:
+          DEPS: ${{ steps.meta.outputs.updated-dependencies-json }}
+          ECOSYSTEM: ${{ steps.meta.outputs.package-ecosystem }}
+          MAINTAINER_CHANGES: ${{ steps.meta.outputs.maintainer-changes }}
+          # Keep in sync with the exclude-patterns in .github/dependabot.yml.
+          SENSITIVE: >-
+            ^(com\.squareup\.okhttp3:.*|io\.coil-kt\.coil3:coil-network-okhttp|androidx\.media3:media3-datasource-okhttp|androidx\.room:.*|androidx\.sqlite:.*|org\.xerial:sqlite-jdbc|androidx\.biometric:.*|androidx\.datastore:.*|androidx\.work:.*|androidx\.camera:.*|com\.squareup\.okio:.*|com\.google\.zxing:.*|com\.android\..*|org\.jetbrains\.kotlin.*|com\.google\.devtools\.ksp.*|gradle-wrapper|cryptography|cffi|pycparser|fastapi|starlette|uvicorn|h11|pydantic.*|anyio|idna|qrcode)$
+        run: |
+          set -euo pipefail
+          eligible=true
+          reasons=()
+          case "$ECOSYSTEM" in
+            gradle|pip) ;;
+            *) eligible=false; reasons+=("ecosystem '$ECOSYSTEM' always needs a maintainer") ;;
+          esac
+          if [ "$MAINTAINER_CHANGES" = "true" ]; then
+            eligible=false; reasons+=("package maintainers changed in this release")
+          fi
+          count="$(jq 'length' <<<"${DEPS:-[]}")"
+          if [ "$count" -eq 0 ]; then
+            eligible=false; reasons+=("no dependency metadata")
+          fi
+          while IFS=$'\t' read -r name type; do
+            [ -n "$name" ] || continue
+            if [ "$type" != "version-update:semver-patch" ]; then
+              eligible=false; reasons+=("$name: $type")
+            fi
+            lower="$(tr '[:upper:]' '[:lower:]' <<<"$name")"
+            if grep -qE "$SENSITIVE" <<<"$lower"; then
+              eligible=false; reasons+=("$name is security-sensitive")
+            fi
+          done < <(jq -r '.[] | [.dependencyName, .updateType] | @tsv' <<<"${DEPS:-[]}")
+          {
+            echo "### Dependabot auto-merge policy"
+            echo
+            echo "Eligible: **$eligible**"
+            for r in ${reasons[@]+"${reasons[@]}"}; do echo "- $r"; done
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
+
+      - name: Queue for auto-merge (merges only after every required check and review)
+        if: steps.decide.outputs.eligible == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          set -euo pipefail
+          gh pr edit "$PR_URL" --add-label "automerge: eligible"
+          if ! gh pr merge "$PR_URL" --auto --squash; then
+            echo "::notice::Auto-merge could not be enabled (repository setting 'Allow auto-merge' is off). The PR is labelled 'automerge: eligible' and waits for a maintainer."
+          fi
+
+      # Off unless a maintainer sets the repository variable DEPENDABOT_AUTO_APPROVE to 'true' AND enables
+      # "Allow GitHub Actions to create and approve pull requests". Even then, the code-owner review required by
+      # branch protection is not satisfied by this approval; see docs/governance/dependency-policy.md.
+      - name: Optional approval
+        if: steps.decide.outputs.eligible == 'true' && vars.DEPENDABOT_AUTO_APPROVE == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr review "$PR_URL" --approve --body "Patch-only, non-sensitive Dependabot update; merges only if every required check passes."
