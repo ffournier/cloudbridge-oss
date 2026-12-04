@@ -6,6 +6,7 @@ package app.cloudbridge.android.feature.privategallery
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import app.cloudbridge.android.core.network.HubHttpException
+import app.cloudbridge.android.core.network.findTlsFailure
 import java.io.IOException
 import java.net.SocketTimeoutException
 import java.time.Instant
@@ -87,8 +88,10 @@ fun classifyPrivateError(e: Throwable): PrivateErrorKind = when (e) {
         e.status >= 500 -> PrivateErrorKind.UNAVAILABLE
         else -> PrivateErrorKind.OTHER
     }
-    is SocketTimeoutException -> PrivateErrorKind.TIMEOUT
-    is IOException -> PrivateErrorKind.NETWORK
+    // A TLS or pin failure is not "hub unreachable, retry", even behind a refused fallback address (findTlsFailure).
+    is IOException -> if (e.findTlsFailure() != null) PrivateErrorKind.OTHER
+        else if (e is SocketTimeoutException) PrivateErrorKind.TIMEOUT
+        else PrivateErrorKind.NETWORK
     else -> PrivateErrorKind.OTHER
 }
 

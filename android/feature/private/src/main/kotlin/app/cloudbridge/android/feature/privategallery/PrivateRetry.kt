@@ -4,6 +4,7 @@
 package app.cloudbridge.android.feature.privategallery
 
 import app.cloudbridge.android.core.network.HubHttpException
+import app.cloudbridge.android.core.network.findTlsFailure
 import kotlinx.coroutines.delay
 import java.io.IOException
 import java.net.ProtocolException
@@ -57,7 +58,9 @@ internal class PrivateRetry(
             is PrivateDeniedException -> false
             is HubHttpException -> e.status == 503 || e.status == 504 || e.status == 429
             is ProtocolException, is SSLException -> false
-            is IOException -> true
+            // A pin or certificate failure on one address can surface as "connection refused" from another
+            // (findTlsFailure). It is never retried.
+            is IOException -> e.findTlsFailure() == null
             else -> false
         }
     }

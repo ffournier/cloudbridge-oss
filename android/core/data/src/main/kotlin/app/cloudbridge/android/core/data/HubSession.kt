@@ -6,6 +6,7 @@ package app.cloudbridge.android.core.data
 import app.cloudbridge.android.core.network.CaBootstrap
 import app.cloudbridge.android.core.network.CaPinning
 import app.cloudbridge.android.core.network.HubAssetEvents
+import app.cloudbridge.android.core.network.findTlsFailure
 import app.cloudbridge.android.core.network.HubPathSelector
 import app.cloudbridge.android.core.network.PinnedHealthProber
 import app.cloudbridge.android.core.network.HubApi
@@ -208,7 +209,8 @@ class PairingRepository(
         } catch (e: HubHttpException) {
             throw PairingFailure.Server(e.status, e.message)
         } catch (e: java.io.IOException) {
-            throw PairingFailure.Unreachable(e)
+            // A certificate failure on one address of the host may surface as "connection refused" on another.
+            throw if (e.findTlsFailure() != null) PairingFailure.CertificateMismatch() else PairingFailure.Unreachable(e)
         }
         val http = HubClientFactory.pinnedClient(endpoint, der, info.caFingerprint) { null }
         val api = HubApiClient(endpoint.baseUrl, http)
@@ -234,7 +236,7 @@ class PairingRepository(
         } catch (e: javax.net.ssl.SSLException) {
             throw PairingFailure.CertificateMismatch()
         } catch (e: java.io.IOException) {
-            throw PairingFailure.Unreachable(e)
+            throw if (e.findTlsFailure() != null) PairingFailure.CertificateMismatch() else PairingFailure.Unreachable(e)
         } finally {
             http.connectionPool.evictAll()
         }
