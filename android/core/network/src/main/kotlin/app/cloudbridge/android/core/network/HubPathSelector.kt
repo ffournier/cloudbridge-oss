@@ -262,6 +262,8 @@ class RouteFailureInterceptor(private val onFailure: () -> Unit) : Interceptor {
 class PinnedHealthProber(
     private val endpoint: HubEndpoint,
     private val trustManager: X509TrustManager,
+    /** Why a probe did not return OK (the error, or the HTTP status). Diagnostics only; it never changes the outcome. */
+    private val onNotOk: (String) -> Unit = {},
 ) : PathProber {
     private val sslSocketFactory = CaPinning.sslContextFor(trustManager).socketFactory
 
@@ -285,11 +287,18 @@ class PinnedHealthProber(
         try {
             client.newCall(request).execute().use { r ->
                 val body = r.body?.source()?.let { it.request(64); it.buffer.snapshot().utf8() }.orEmpty()
-                if (r.code == 200 && body.contains("\"ok\"")) ProbeOutcome.OK else ProbeOutcome.FAILED
+                if (r.code == 200 && body.contains("\"ok\"")) {
+                    ProbeOutcome.OK
+                } else {
+                    runCatching { onNotOk("HTTP ${r.code}, ${body.length} body bytes") }
+                    ProbeOutcome.FAILED
+                }
             }
         } catch (e: IOException) {
+            runCatching { onNotOk(e.toString() + e.suppressed.joinToString("") { "; suppressed $it" }) }
             if (isBindDenied(e)) ProbeOutcome.BIND_DENIED else ProbeOutcome.FAILED
         } catch (e: SecurityException) {
+            runCatching { onNotOk(e.toString()) }
             ProbeOutcome.BIND_DENIED
         } finally {
             client.connectionPool.evictAll()
