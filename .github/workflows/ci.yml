@@ -59,6 +59,8 @@ jobs:
           --allow-binary "android/core/edit/src/test/resources/golden/warm_magenta.png=b36992eaa933dc900d238ad21bd087328ebb6784713ff27d893fecf91cea1dd4"
           --allow-binary "android/core/edit/src/test/resources/golden/whites_blacks.png=6c2ce376760af221a0b12158d96a26332d8c61fbb6a9a9324c6f1cfb685d16da"
           --allow-binary "android/gradle/wrapper/gradle-wrapper.jar=2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046"
+      - name: Maintainer tooling tests (risk classifier, contributor summary)
+        run: python3 -I -m unittest discover -s tools/maintainer -p 'test_*.py'
 
   dco:
     name: DCO sign-off
