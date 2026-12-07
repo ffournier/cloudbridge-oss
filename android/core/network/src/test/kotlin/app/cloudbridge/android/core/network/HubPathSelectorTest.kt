@@ -252,9 +252,13 @@ class HubPathSelectorTest {
         }
     }
 
+    /** Why the last probe was not OK (issue #92: the intermittent CI failure must show its cause). */
+    private val notOk = java.util.concurrent.CopyOnWriteArrayList<String>()
+
     private fun prober(s: MockWebServer) = PinnedHealthProber(
         HubEndpoint("127.0.0.1", s.port),
         CaPinning.pinnedTrustManager(hubCa.certificate.encoded, CaPinning.sha256Hex(hubCa.certificate.encoded)),
+        onNotOk = { notOk += it },
     )
 
     /** Delegates to the default factory, counting sockets: proves the probe used the path's factory. */
@@ -276,7 +280,7 @@ class HubPathSelectorTest {
         try {
             s.enqueue(MockResponse().setBody("""{"ok":true}"""))
             val f = CountingFactory()
-            assertEquals(ProbeOutcome.OK, prober(s).probe(f, 2_000))
+            assertEquals("probe not OK: $notOk", ProbeOutcome.OK, prober(s).probe(f, 2_000))
             assertEquals(1, f.created.get())
             val req = s.takeRequest()
             assertEquals("/healthz", req.path)

@@ -72,6 +72,14 @@ android {
         buildConfigField("boolean", "WRITE_BACK_ENABLED", "false")
     }
 
+    // No Google-encrypted dependency metadata block in the APK signing block or the bundle. CloudBridge is not
+    // distributed through Google Play, F-Droid flags the block as an opaque binary blob, and the dependency list is
+    // already public (gradle/libs.versions.toml, THIRD_PARTY_NOTICES).
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     signingConfigs {
         if (keystoreProps.getProperty("storeFile") != null) {
             create("release") {

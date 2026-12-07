@@ -92,6 +92,16 @@ class PrivatePagingTest {
     }
 
     @Test
+    fun tlsFailureIsNeverClassifiedAsNetwork() {
+        val pin = javax.net.ssl.SSLPeerUnverifiedException("pin")
+        assertEquals(PrivateErrorKind.OTHER, classifyPrivateError(pin))
+        val refusedAfterPin = java.net.ConnectException("refused").apply { addSuppressed(pin) }
+        assertEquals(PrivateErrorKind.OTHER, classifyPrivateError(refusedAfterPin))
+        assertEquals(PrivateErrorKind.NETWORK, classifyPrivateError(java.net.ConnectException("refused")))
+        assertEquals(PrivateErrorKind.TIMEOUT, classifyPrivateError(java.net.SocketTimeoutException("slow")))
+    }
+
+    @Test
     fun privateUnavailableMapsToRetryState() = runTest {
         server.enqueue(MockResponse().setResponseCode(502).setBody("""{"error":{"code":"private_unavailable","message":"x"}}"""))
         val result = source.load(refresh(120)) as PagingSource.LoadResult.Error

@@ -59,6 +59,8 @@ jobs:
           --allow-binary "android/core/edit/src/test/resources/golden/warm_magenta.png=b36992eaa933dc900d238ad21bd087328ebb6784713ff27d893fecf91cea1dd4"
           --allow-binary "android/core/edit/src/test/resources/golden/whites_blacks.png=6c2ce376760af221a0b12158d96a26332d8c61fbb6a9a9324c6f1cfb685d16da"
           --allow-binary "android/gradle/wrapper/gradle-wrapper.jar=2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046"
+      - name: Maintainer tooling tests (risk classifier, contributor summary)
+        run: python3 -I -m unittest discover -s tools/maintainer -p 'test_*.py'
 
   dco:
     name: DCO sign-off
@@ -90,6 +92,25 @@ jobs:
               fail=1
             fi
           done
+          if [ "$fail" -ne 0 ]; then
+            {
+              echo "### Missing DCO sign-off: easy to fix"
+              echo
+              echo "Thanks for contributing! Every commit needs a \`Signed-off-by\` line matching its author. It certifies the"
+              echo "[Developer Certificate of Origin](https://developercertificate.org/): you have the right to submit the work under"
+              echo "the project licence. It is not a CLA and assigns nothing."
+              echo
+              echo "Add it to every commit of this pull request and update the branch:"
+              echo
+              echo '```sh'
+              echo "git rebase --signoff $BASE"
+              echo "git push --force-with-lease"
+              echo '```'
+              echo
+              echo "From now on, \`git commit -s\` adds the line automatically. If you cannot rewrite the commits, ask in the pull"
+              echo "request and a maintainer will help."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
           exit $fail
 
   hub:

@@ -130,6 +130,10 @@ class PrivateRetryTest {
         for (d in PrivateDenial.entries) assertFalse(PrivateRetry.isRetryable(PrivateDeniedException(d)))
         assertFalse(PrivateRetry.isRetryable(ProtocolException("bad")))
         assertFalse("pinning failures are not retried", PrivateRetry.isRetryable(SSLPeerUnverifiedException("pin")))
+        // The same pin failure behind a refused fallback address (OkHttp reports the last address tried).
+        val refusedAfterPinFailure = java.net.ConnectException("refused").apply { addSuppressed(SSLPeerUnverifiedException("pin")) }
+        assertFalse("pinning failures are not retried", PrivateRetry.isRetryable(refusedAfterPinFailure))
+        assertTrue(PrivateRetry.isRetryable(java.net.ConnectException("refused")))
         assertFalse(PrivateRetry.isRetryable(IllegalStateException()))
     }
 

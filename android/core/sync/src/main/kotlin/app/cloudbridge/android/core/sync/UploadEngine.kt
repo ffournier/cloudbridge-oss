@@ -9,6 +9,7 @@ import app.cloudbridge.android.core.data.db.UploadState
 import app.cloudbridge.android.core.network.ChunkResult
 import app.cloudbridge.android.core.network.HubApi
 import app.cloudbridge.android.core.network.HubApiClient
+import app.cloudbridge.android.core.network.findTlsFailure
 import app.cloudbridge.android.core.network.HubHttpException
 import app.cloudbridge.android.core.network.model.UploadCreateRequest
 import app.cloudbridge.android.core.network.model.UploadRecord
@@ -343,10 +344,7 @@ class UploadEngine(
         else -> item.copy(state = UploadState.FAILED, error = "${e.code}: ${e.message}")
     }
 
-    /** Connectivity failures only; a local read error (file truncated, permission) is an ordinary counted retry. */
-    private fun isConnectivity(e: IOException): Boolean = e is java.net.ConnectException ||
-            e is java.net.SocketTimeoutException || e is java.net.UnknownHostException ||
-            e is java.net.NoRouteToHostException || e is java.net.SocketException || e is java.io.InterruptedIOException
+    private fun isConnectivity(e: IOException): Boolean = isHubConnectivityFailure(e)
 
     /** Retry later without consuming an attempt (the backoff stays at its current step). */
     private fun waitForHub(item: UploadEntity, reason: String): UploadEntity = item.copy(
@@ -395,3 +393,13 @@ class UploadEngine(
         return read
     }
 }
+
+/**
+ * Connectivity failures only ("wait for the hub" without consuming an attempt). A local read error (file truncated,
+ * permission) is an ordinary counted retry, and so is a TLS or pin failure, even when OkHttp reports it as a refused
+ * fallback address (findTlsFailure): it must end in FAILED, never wait for the hub forever.
+ */
+internal fun isHubConnectivityFailure(e: IOException): Boolean = e.findTlsFailure() == null && (
+    e is java.net.ConnectException || e is java.net.SocketTimeoutException || e is java.net.UnknownHostException ||
+        e is java.net.NoRouteToHostException || e is java.net.SocketException || e is java.io.InterruptedIOException
+    )

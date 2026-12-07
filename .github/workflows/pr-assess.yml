@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2026 CloudBridge contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+# Contribution assessment (docs/governance/contribution-pipeline.md): labels every pull request with a deterministic
+# risk class and keeps ONE friendly status comment up to date for the contributor.
+#
+# Security model: pull_request_target runs the BASE branch's workflow and code with a write token, so this job never
+# checks out, builds or runs anything from the pull request. The classifier comes from the base branch, so a pull
+# request cannot change its own risk class. Contributor-controlled strings (titles, bodies, branch names, file names)
+# never reach a shell: the only PR input is the file list, read from the API into a file and parsed in Python, and the
+# comment shows our rule names, never file names. This job approves nothing and merges nothing. If anything fails,
+# the pull request is labelled "risk: high" (fail closed); a label is a hint for people and tools, never a permission.
+name: Contribution assessment
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions: {}
+
+concurrency:
+  group: pr-assess-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  assess:
+    name: Assess risk and update the contributor summary
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (base branch: the default for pull_request_target)
+        with:
+          persist-credentials: false
+      - name: Classify
+        id: classify
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[]' | jq -s '.' > "$RUNNER_TEMP/files.json"
+          changed="$(gh api "repos/$REPO/pulls/$PR" --jq '.changed_files')"
+          python3 -I tools/maintainer/classify_pr.py "$RUNNER_TEMP/files.json" --changed-files "$changed" > "$RUNNER_TEMP/risk.json"
+          risk="$(jq -r .risk "$RUNNER_TEMP/risk.json")"
+          case "$risk" in low|medium|high) ;; *) echo "::error::unexpected risk class"; exit 1 ;; esac
+          echo "risk=$risk" >> "$GITHUB_OUTPUT"
+      - name: Label
+        env:
+          RISK: ${{ steps.classify.outputs.risk }}
+        run: |
+          set -euo pipefail
+          gh api -X POST "repos/$REPO/issues/$PR/labels" -f "labels[]=risk: $RISK" >/dev/null
+          for r in low medium high; do
+            if [ "$r" != "$RISK" ]; then
+              gh api -X DELETE "repos/$REPO/issues/$PR/labels/risk:%20$r" >/dev/null 2>&1 || true
+            fi
+          done
+      - name: Contributor summary
+        if: github.event.pull_request.user.login != 'dependabot[bot]'
+        env:
+          PR_USER: ${{ github.event.pull_request.user.login }}
+          ASSOC: ${{ github.event.pull_request.author_association }}
+        run: |
+          set -euo pipefail
+          python3 -I tools/maintainer/pr_summary.py "$RUNNER_TEMP/risk.json" "$PR_USER" "$ASSOC" > "$RUNNER_TEMP/comment.md"
+          marker='<!-- cloudbridge-contribution-assessment -->'
+          gh api --paginate "repos/$REPO/issues/$PR/comments?per_page=100" \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" \
+            > "$RUNNER_TEMP/existing.txt"
+          existing="$(sed -n 1p "$RUNNER_TEMP/existing.txt")"
+          jq -Rs --arg m "$marker" '{body: ($m + "\n" + .)}' < "$RUNNER_TEMP/comment.md" > "$RUNNER_TEMP/body.json"
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$existing" --input "$RUNNER_TEMP/body.json" >/dev/null
+          else
+            gh api -X POST "repos/$REPO/issues/$PR/comments" --input "$RUNNER_TEMP/body.json" >/dev/null
+          fi
+      - name: Fail closed
+        if: failure() || cancelled()
+        run: |
+          gh api -X POST "repos/$REPO/issues/$PR/labels" -f "labels[]=risk: high" >/dev/null || true
+          for r in low medium; do gh api -X DELETE "repos/$REPO/issues/$PR/labels/risk:%20$r" >/dev/null 2>&1 || true; done
