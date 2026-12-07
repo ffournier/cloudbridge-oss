@@ -3,7 +3,6 @@
 
 package app.cloudbridge.android.feature.photos
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -24,22 +23,18 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material.icons.outlined.MotionPhotosOn
-import androidx.compose.material.icons.outlined.RadioButtonUnchecked
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.snapshotFlow
-import app.cloudbridge.android.core.data.photos.PagingStall
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.MotionPhotosOn
 import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -49,15 +44,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -65,6 +64,7 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import app.cloudbridge.android.core.data.db.AlbumEntity
 import app.cloudbridge.android.core.data.db.AssetEntity
+import app.cloudbridge.android.core.data.photos.PagingStall
 import app.cloudbridge.android.core.data.visibility.HubImageKeys
 import app.cloudbridge.android.core.designsystem.Formats
 import app.cloudbridge.android.core.designsystem.MessageState
@@ -74,7 +74,6 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import java.time.Month
 import java.time.format.TextStyle
-import java.util.Locale
 
 internal fun AssetFilter.label(): String = when (this) {
     AssetFilter.ALL -> "All"
@@ -250,7 +249,7 @@ internal fun PhotoGrid(
 
 @Composable
 private fun MonthHeader(header: GridItem.Header, count: Long?) {
-    val name = Month.of(header.month).getDisplayName(TextStyle.FULL, Locale.getDefault())
+    val name = Month.of(header.month).getDisplayName(TextStyle.FULL, LocalLocale.current.platformLocale)
     Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 20.dp, bottom = 8.dp), verticalAlignment = Alignment.Bottom) {
         Text("$name ${header.year}", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
         if (count != null) {

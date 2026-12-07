@@ -64,6 +64,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -84,6 +85,7 @@ import app.cloudbridge.android.core.modulekit.ModuleGates
 import app.cloudbridge.android.core.modulekit.ModuleMessages
 import app.cloudbridge.android.core.modulekit.ModuleRefreshBox
 import app.cloudbridge.android.core.modulekit.hubColor
+import kotlinx.coroutines.launch
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -97,6 +99,7 @@ fun RemindersRoute(viewModel: RemindersViewModel, modifier: Modifier = Modifier)
     val refreshing by viewModel.controller.refreshing.collectAsStateWithLifecycle()
     val message by viewModel.controller.message.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
     ModuleMessages(message, snackbar, viewModel.controller::consumeMessage)
     val navigator = rememberListDetailPaneScaffoldNavigator<String>()
 
@@ -105,8 +108,10 @@ fun RemindersRoute(viewModel: RemindersViewModel, modifier: Modifier = Modifier)
         if (gate !is ModuleGate.Ready && navigator.canNavigateBack()) navigator.navigateBack()
     }
     BackHandler(navigator.canNavigateBack()) {
-        navigator.navigateBack()
-        viewModel.select(null)
+        coroutineScope.launch {
+            navigator.navigateBack()
+            viewModel.select(null)
+        }
     }
     val listVisible = navigator.scaffoldValue[ListDetailPaneScaffoldRole.List] == PaneAdaptedValue.Expanded
     val detailVisible = navigator.scaffoldValue[ListDetailPaneScaffoldRole.Detail] == PaneAdaptedValue.Expanded
@@ -127,8 +132,13 @@ fun RemindersRoute(viewModel: RemindersViewModel, modifier: Modifier = Modifier)
                         listPane = {
                             AnimatedPane {
                                 ListsPane(state, onOpen = { sel ->
-                                    viewModel.select(sel)
-                                    navigator.navigateTo(ListDetailPaneScaffoldRole.Detail, sel.listId ?: "all")
+                                    coroutineScope.launch {
+                                        viewModel.select(sel)
+                                        navigator.navigateTo(
+                                            ListDetailPaneScaffoldRole.Detail,
+                                            sel.listId ?: "all"
+                                        )
+                                    }
                                 })
                             }
                         },
@@ -142,8 +152,10 @@ fun RemindersRoute(viewModel: RemindersViewModel, modifier: Modifier = Modifier)
                                         now = viewModel.now(),
                                         showBack = !listVisible,
                                         onBack = {
-                                            navigator.navigateBack()
-                                            viewModel.select(null)
+                                            coroutineScope.launch {
+                                                navigator.navigateBack()
+                                                viewModel.select(null)
+                                            }
                                         },
                                         onTab = viewModel::setTab,
                                         onOpen = viewModel::openReminder,

@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
@@ -332,7 +333,7 @@ private fun BackupDestination(container: AppContainer) {
 
 @Composable
 private fun SettingsDestination(container: AppContainer, onRepair: () -> Unit) {
-    val activity = androidx.compose.ui.platform.LocalContext.current as? FragmentActivity
+    val activity = LocalActivity.current as? FragmentActivity
     val vm: SettingsViewModel = viewModel(
         key = "settings",
         factory = viewModelFactory {

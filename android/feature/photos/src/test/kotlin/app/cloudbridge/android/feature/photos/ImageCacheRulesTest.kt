@@ -93,7 +93,7 @@ class ImageCacheRulesTest {
             )
 
             val first = http.newCall(okhttp3.Request.Builder().url(url).build()).execute()
-            assertEquals(jpeg.toList(), first.body!!.bytes().toList())
+            assertEquals(jpeg.toList(), first.body?.bytes()?.toList())
             val cached = toNetwork(first)
 
             val conditional = RevalidatingCacheStrategy.conditionalRequest(cached, NetworkRequest(url = url, method = "GET", headers = NetworkHeaders.EMPTY))

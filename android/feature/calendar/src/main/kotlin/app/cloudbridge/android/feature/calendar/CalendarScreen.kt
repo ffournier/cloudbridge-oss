@@ -67,6 +67,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -127,7 +128,7 @@ fun CalendarRoute(viewModel: CalendarViewModel, modifier: Modifier = Modifier) {
 
 @Composable
 private fun CalendarHeader(state: CalendarUiState, ready: Boolean, vm: CalendarViewModel) {
-    val locale = Locale.getDefault()
+    val locale = LocalLocale.current.platformLocale
     val monthTitle = state.month.month.getDisplayName(TextStyle.FULL_STANDALONE, locale)
         .replaceFirstChar { it.titlecase(locale) } + (if (state.month.year != state.today.year) " ${state.month.year}" else "")
     Column(Modifier.padding(start = 20.dp, end = 12.dp, top = 12.dp)) {
@@ -301,7 +302,7 @@ private fun MonthView(state: CalendarUiState, onSelect: (LocalDate) -> Unit, onO
 
 @Composable
 private fun MonthGrid(state: CalendarUiState, onSelect: (LocalDate) -> Unit) {
-    val locale = Locale.getDefault()
+    val locale = LocalLocale.current.platformLocale
     Column(Modifier.padding(horizontal = 12.dp)) {
         Row(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
             (0 until 7).forEach { i ->
