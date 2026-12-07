@@ -5,7 +5,7 @@ version = 1
 
 # Files that cannot carry a comment header. Source files carry their own SPDX lines.
 [[annotations]]
-path = ["**.md", "**.json", "NOTICE", ".github/CODEOWNERS", ".all-contributorsrc"]
+path = ["**.md", "**.json", "NOTICE", ".github/CODEOWNERS", ".all-contributorsrc", "fastlane/metadata/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 CloudBridge contributors"
 SPDX-License-Identifier = "AGPL-3.0-only"

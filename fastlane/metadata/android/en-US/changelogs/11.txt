@@ -1,0 +1,3 @@
+0.4.1 Public Beta, the first public version.
+- "Today" button on the photo grid: back to the newest photos after a long scroll or a month jump.
+- Fix: a stale scroll position when switching lists.

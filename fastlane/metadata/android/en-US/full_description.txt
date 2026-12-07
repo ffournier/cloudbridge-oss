@@ -1,0 +1,26 @@
+CloudBridge brings the Apple Photos library on your Mac to your Android phone or foldable, through a small hub that you run yourself. There is no Apple ID on the phone, CloudBridge adds no cloud service, and nothing is sent to the project or any third party.
+
+<b>What you need</b>
+<ul>
+<li>A Mac running macOS 14 or later with Apple Photos, running the CloudBridge connector (built from source). The Mac must be on to load photos the hub has not cached, to import backups and to confirm which photos are hidden. If it stays off longer than the safety window (15 minutes by default), photo browsing pauses until it is back; uploading backups to the hub keeps working.</li>
+<li>The CloudBridge hub, running in Docker on a Linux machine on your network (built from source).</li>
+<li>Android 10 or later. For access away from home, your own VPN.</li>
+</ul>
+
+<b>Features</b>
+<ul>
+<li>Browse albums, folders, smart and shared albums, with a timeline, a year and month picker, metadata search, Live Photos and video.</li>
+<li>Back up the phone's camera roll into Apple Photos with resumable, hash-verified uploads. Backed-up files go into an album named "CloudBridge Imports"; this is the only change CloudBridge makes to your library.</li>
+<li>Edit photos and videos on the phone. The result is saved as a new file on the phone; the original in Apple Photos is never modified.</li>
+<li>Hidden photos are never indexed. An optional Hidden album (Android 11 or later) opens with a strong biometric and is off by default.</li>
+<li>Optional read-only calendars, contacts and reminders.</li>
+<li>Layouts designed for foldables and large screens.</li>
+</ul>
+
+<b>Privacy and security</b>
+<ul>
+<li>All traffic is HTTPS, pinned to a private certificate authority that your hub creates.</li>
+<li>No telemetry, analytics or crash reporting.</li>
+</ul>
+
+CloudBridge is a Public Beta and is not an iCloud client: it works with the Photos library on your Mac. It is free software under the GNU Affero General Public License v3.0 only. CloudBridge is an independent project, not affiliated with or endorsed by Apple or Google.
