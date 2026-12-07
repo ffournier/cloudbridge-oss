@@ -21,7 +21,8 @@ The first 25 people whose work makes CloudBridge better in a lasting way, recogn
 
 | Slot | Contributor | Qualifying contribution | Type | Confirmed | Reviewed by |
 |---|---|---|---|---|---|
-| 1 | Open | | | | |
+| 1 | Florian Fournier ([@ffournier](https://github.com/ffournier)) | Android toolchain and library upgrades: AGP 9 and compileSdk prerequisites for CameraX ([#87](https://github.com/ft-dev-org/cloudbridge-oss/pull/87)), AndroidX and Compose upgrade ([#98](https://github.com/ft-dev-org/cloudbridge-oss/pull/98)) | Merged pull requests | 2026-12 | @francescotripepi |
+| 2 | Open | | | | |
 
 Slots are numbered in the order contributions are confirmed. The program closes when slot 25 is filled.
 
@@ -36,7 +37,7 @@ This table follows the [all-contributors](https://allcontributors.org/) specific
 <table>
   <tbody>
     <tr>
-      <td align="center">No contributors listed yet. Yours could be the first.</td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/ffournier"><img src="https://avatars.githubusercontent.com/u/3351072?v=4?s=64" width="64px;" alt="Florian Fournier"/><br /><sub><b>Florian Fournier</b></sub></a><br /><a href="https://github.com/ft-dev-org/cloudbridge-oss/commits?author=ffournier" title="Code">💻</a> <a href="#infra-ffournier" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a></td>
     </tr>
   </tbody>
 </table>

@@ -10,5 +10,13 @@
   "contributorsPerLine": 7,
   "linkToUsage": false,
   "skipCi": true,
-  "contributors": []
+  "contributors": [
+    {
+      "login": "ffournier",
+      "name": "Florian Fournier",
+      "avatar_url": "https://avatars.githubusercontent.com/u/3351072?v=4",
+      "profile": "https://github.com/ffournier",
+      "contributions": ["code", "infra"]
+    }
+  ]
 }
