@@ -577,7 +577,7 @@ def test_session_nonce_replay_foreign_and_expired(hub):
     r = hub.client.post("/api/v1/private/session", headers=dev, json={"nonce": vn, "signature": sign_private(key, cid, vn)})
     assert r.status_code == 403
     # Expired nonce (120 s).
-    clock = Clock(time.monotonic())
+    clock = Clock(float(int(time.monotonic())))  # whole seconds: fake-clock arithmetic stays exact (issue #104)
     hub.app.state.private_challenges._clock = clock
     n3 = challenge(hub, dev)
     clock.t += 121
@@ -646,7 +646,10 @@ def test_session_bound_to_source_address(ready):
 
 def test_idle_and_absolute_expiry(ready):
     hub, dev, key, conn, sess = ready
-    clock = Clock(time.monotonic() + 1)
+    # Whole seconds (issue #104): from a fractional start such as monotonic() = 412.73, (t + 300) - t can round to
+    # 299.99999999999994, which is below the 300 s idle limit, so the session stayed valid (about 4% of CI runs).
+    # Integer-valued floats add exactly, so the boundary below is hit precisely.
+    clock = Clock(float(int(time.monotonic()) + 1))
     s = sessions(hub)
     s._clock = clock
     sess = open_session(hub, dev, key)          # opened on the fake clock
