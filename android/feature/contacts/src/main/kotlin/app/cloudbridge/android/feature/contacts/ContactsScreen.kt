@@ -6,9 +6,7 @@ package app.cloudbridge.android.feature.contacts
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -63,6 +61,7 @@ import androidx.compose.material3.adaptive.layout.AnimatedPane
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffold
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffoldRole
 import androidx.compose.material3.adaptive.layout.PaneAdaptedValue
+import androidx.compose.material3.adaptive.navigation.BackNavigationBehavior
 import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaffoldNavigator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -81,6 +80,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.cloudbridge.android.core.designsystem.MessageState
 import app.cloudbridge.android.core.modulekit.FreshnessBanner
@@ -102,14 +102,15 @@ fun ContactsRoute(viewModel: ContactsViewModel, modifier: Modifier = Modifier) {
     val coroutineScope = rememberCoroutineScope()
     ModuleMessages(message, snackbar, viewModel.controller::consumeMessage)
     val navigator = rememberListDetailPaneScaffoldNavigator<String>()
+    val backNavigationBehavior = BackNavigationBehavior.PopUntilScaffoldValueChange
 
     LaunchedEffect(gate) {
         if (gate !is ModuleGate.Ready && navigator.canNavigateBack()) navigator.navigateBack()
     }
     BackHandler(navigator.canNavigateBack()) {
         coroutineScope.launch {
-            navigator.navigateBack()
             viewModel.open(null)
+            navigator.navigateBack(backNavigationBehavior)
         }
     }
     val listVisible = navigator.scaffoldValue[ListDetailPaneScaffoldRole.List] == PaneAdaptedValue.Expanded
@@ -145,8 +146,8 @@ fun ContactsRoute(viewModel: ContactsViewModel, modifier: Modifier = Modifier) {
                                 } else {
                                     ContactCard(state, showBack = !listVisible, onBack = {
                                         coroutineScope.launch {
-                                            navigator.navigateBack()
                                             viewModel.open(null)
+                                            navigator.navigateBack(backNavigationBehavior)
                                         }
                                     })
                                 }
@@ -159,7 +160,6 @@ fun ContactsRoute(viewModel: ContactsViewModel, modifier: Modifier = Modifier) {
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ContactList(state: ContactsUiState, vm: ContactsViewModel, onOpen: (String) -> Unit) {
     Column(Modifier.fillMaxSize()) {
@@ -256,9 +256,9 @@ private fun ContactCard(state: ContactsUiState, showBack: Boolean, onBack: () ->
         if (showBack) IconButton(onClick = onBack, modifier = Modifier.padding(start = 8.dp, top = 8.dp)) {
             Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back to contacts")
         }
-        when {
-            d == null && state.detailLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-            d == null -> MessageState(Icons.Outlined.PersonSearch, "Contact not available",
+        when (d) {
+            null if state.detailLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            null -> MessageState(Icons.Outlined.PersonSearch, "Contact not available",
                 if (state.detailMissing) "It may have been deleted on your Mac. Pull to refresh the list." else "Couldn't load this contact.")
             else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(
@@ -278,7 +278,7 @@ private fun ContactCard(state: ContactsUiState, showBack: Boolean, onBack: () ->
                             if (i > 0) HorizontalDivider()
                             val uri = ContactsLogic.telUri(p.value)
                             InfoRow(Icons.Outlined.Phone, p.label, p.value, actionLabel = "Call ${p.value}",
-                                onClick = uri?.let { u -> { launch(context, Intent(Intent.ACTION_DIAL, Uri.parse(u))) } })
+                                onClick = uri?.let { u -> { launch(context, Intent(Intent.ACTION_DIAL, u.toUri())) } })
                         }
                     }
                     if (d.emails.isNotEmpty()) CardSection {
@@ -286,7 +286,7 @@ private fun ContactCard(state: ContactsUiState, showBack: Boolean, onBack: () ->
                             if (i > 0) HorizontalDivider()
                             val uri = ContactsLogic.mailtoUri(e.value)
                             InfoRow(Icons.Outlined.Email, e.label, e.value, actionLabel = "Email ${e.value}",
-                                onClick = uri?.let { u -> { launch(context, Intent(Intent.ACTION_SENDTO, Uri.parse(u))) } })
+                                onClick = uri?.let { u -> { launch(context, Intent(Intent.ACTION_SENDTO, u.toUri())) } })
                         }
                     }
                     if (d.addresses.isNotEmpty()) CardSection {

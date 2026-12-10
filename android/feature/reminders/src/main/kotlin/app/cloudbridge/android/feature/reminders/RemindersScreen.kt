@@ -58,6 +58,7 @@ import androidx.compose.material3.adaptive.layout.AnimatedPane
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffold
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffoldRole
 import androidx.compose.material3.adaptive.layout.PaneAdaptedValue
+import androidx.compose.material3.adaptive.navigation.BackNavigationBehavior
 import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaffoldNavigator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -102,6 +103,7 @@ fun RemindersRoute(viewModel: RemindersViewModel, modifier: Modifier = Modifier)
     val coroutineScope = rememberCoroutineScope()
     ModuleMessages(message, snackbar, viewModel.controller::consumeMessage)
     val navigator = rememberListDetailPaneScaffoldNavigator<String>()
+    val backNavigationBehavior = BackNavigationBehavior.PopUntilScaffoldValueChange
 
     // Data gone (gate closed): leave the detail pane.
     LaunchedEffect(gate) {
@@ -109,8 +111,8 @@ fun RemindersRoute(viewModel: RemindersViewModel, modifier: Modifier = Modifier)
     }
     BackHandler(navigator.canNavigateBack()) {
         coroutineScope.launch {
-            navigator.navigateBack()
             viewModel.select(null)
+            navigator.navigateBack(backNavigationBehavior)
         }
     }
     val listVisible = navigator.scaffoldValue[ListDetailPaneScaffoldRole.List] == PaneAdaptedValue.Expanded
@@ -153,8 +155,8 @@ fun RemindersRoute(viewModel: RemindersViewModel, modifier: Modifier = Modifier)
                                         showBack = !listVisible,
                                         onBack = {
                                             coroutineScope.launch {
-                                                navigator.navigateBack()
                                                 viewModel.select(null)
+                                                navigator.navigateBack(backNavigationBehavior)
                                             }
                                         },
                                         onTab = viewModel::setTab,
@@ -231,7 +233,6 @@ private fun ListRow(title: String, color: Color, count: Long, subtitle: String?,
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ItemsPane(
     state: RemindersUiState,
